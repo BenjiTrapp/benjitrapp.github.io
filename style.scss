@@ -291,6 +291,83 @@ article.page {
   margin: 0 0 32px 0;
 }
 
+// ==========================================================================
+// Compact listing cards: a square thumbnail beside three lines of excerpt.
+//
+// Entries open with `<img align="left" height="…"> intro text…` — image and
+// text in ONE paragraph, the text as a bare text node. Two consequences this
+// rule is built around:
+//   * `align="left"` is a presentational float, so only `!important` beats it;
+//   * under flex the text becomes an *anonymous* item, which no selector can
+//     reach, so the clamp has to sit on the paragraph rather than on the text.
+//
+// Scoped through the listing wrappers on purpose. `article.post` is also what
+// `_layouts/post.html` renders, and clamping that would hide real articles.
+// ==========================================================================
+.posts > .post,
+.attacks > .attack,
+.defenses > .defense,
+.cultures > .culture,
+.memories > .memory {
+  padding: 18px 20px;
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .read-more {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+
+  .entry > p:first-of-type {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    // Three lines, with the line-height restated here so the arithmetic is
+    // local: the site's global `p { line-height: 1.7 }` is easy to change and
+    // would otherwise silently cut through the third line instead of below it.
+    // 3 × 1.7 = 5.1em = 91.8px, which also clears the 76px thumbnail.
+    line-height: 1.7;
+    max-height: 5.1em;
+    overflow: hidden;
+
+    > img {
+      float: none !important;
+      flex: 0 0 76px;
+      width: 76px;
+      height: 76px;
+      // Letterbox rather than crop: the authors' logos run from 80 to 200px
+      // tall and are rarely square.
+      object-fit: contain;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      padding: 5px;
+      margin: 0;
+    }
+
+    // Fades the cut line out to the card's own colour. An ::after rather than
+    // a mask on the paragraph, because a mask fades the thumbnail too.
+    &::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 1.1em;
+      background: linear-gradient(to bottom, transparent, var(--card-bg));
+      pointer-events: none;
+    }
+
+    // With a thumbnail the fade starts clear of it: 76px + the 16px gap.
+    &:has(> img)::after {
+      left: 92px;
+    }
+  }
+}
+
 p {
   margin: 18px 0;
   line-height: 1.7;
