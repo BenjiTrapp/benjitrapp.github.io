@@ -63,6 +63,13 @@ body.page-leaving {
   }
 }
 
+// A light sweep across a listing thumbnail while its image decodes. Driven by
+// `js/image-loading.js`, which removes it the moment the image is ready.
+@keyframes thumb-shimmer {
+  from { background-position: -120% 0; }
+  to   { background-position: 220% 0; }
+}
+
 // Scroll-triggered reveal for below-the-fold content.
 .scroll-reveal {
   opacity: 0;
@@ -335,9 +342,18 @@ article.page {
     // and no `min-height`: `overflow: hidden` above makes this paragraph a
     // block formatting context, so the float is contained and the paragraph is
     // never shorter than the logo.
-    > img[align="left"]:first-child {
+    //
+    // `js/image-loading.js` wraps the image in a `.thumb-frame` so a shimmer
+    // can sit behind it while it loads; both shapes are styled, so the card
+    // still looks right with JavaScript off.
+    > img[align="left"]:first-child,
+    > .thumb-frame:first-child {
       float: left;
       margin: 0 16px 0 0;
+    }
+
+    > img[align="left"]:first-child,
+    > .thumb-frame:first-child > img[align="left"] {
       // No width or height here on purpose: the entry's own `height="…"` or
       // `width="…"` attribute is a presentational hint the browser already
       // applies, and the other dimension follows the image's aspect ratio. A
@@ -356,6 +372,56 @@ article.page {
       padding: 6px;
     }
 
+    > .thumb-frame:first-child {
+      position: relative;
+      display: block;
+
+      > img[align="left"] {
+        display: block;
+        float: none;
+        margin: 0;
+        // Held back until the image has decoded, so the line-by-line paint of
+        // a 2 MB screenshot never reaches the screen.
+        opacity: 0;
+        transition: opacity 0.45s ease;
+      }
+
+      // The shimmer: a light sweep in the area's own colour over a dark plate,
+      // sized and rounded like the image it stands in for.
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 8px;
+        background-color: #11161d;
+        background-image: linear-gradient(100deg,
+            transparent 18%,
+            var(--thumb-glow, rgba(126, 231, 135, 0.26)) 45%,
+            transparent 72%);
+        background-size: 220% 100%;
+        background-repeat: no-repeat;
+        animation: thumb-shimmer 1.4s ease-in-out infinite;
+      }
+
+      &.is-loaded > img[align="left"] {
+        opacity: 1;
+      }
+
+      &.is-loaded::before {
+        display: none;
+      }
+
+      // A cached image was never missing, so it must not fade in at all.
+      &.was-cached > img[align="left"] {
+        transition: none;
+      }
+
+      &.no-shimmer::before {
+        animation: none;
+        background-image: none;
+      }
+    }
+
     // Every entry writes its own logo size into the markup, so the listing
     // honours it instead of flattening all of them to one number. Each size is
     // paired with the number of text lines whose block is at least as tall as
@@ -371,7 +437,8 @@ article.page {
     @media screen and (min-width: 641px) {
       @each $px, $max in (200: 11.9em, 180: 10.2em, 160: 10.2em, 150: 8.5em,
                           140: 8.5em, 120: 6.8em, 110: 6.8em, 100: 6.8em) {
-        &:has(> img[height="#{$px}"]:first-child) {
+        &:has(> img[height="#{$px}"]:first-child),
+        &:has(> .thumb-frame:first-child > img[height="#{$px}"]) {
           max-height: $max;
         }
       }
@@ -382,10 +449,12 @@ article.page {
       // could not be paired with it, and the text wrapped back under the
       // logo. Those two are given a height instead, which keeps the ratio and
       // makes the geometry knowable: 150px against five lines.
-      &:has(> img[width]:first-child) {
+      &:has(> img[width]:first-child),
+      &:has(> .thumb-frame:first-child > img[width]) {
         max-height: 8.5em;
 
-        > img:first-child {
+        > img:first-child,
+        > .thumb-frame:first-child > img {
           width: auto;
           height: 150px;
         }
@@ -399,18 +468,24 @@ article.page {
     @include mobile {
       max-height: 8.5em; // five lines, when there is no logo
 
-      > img[align="left"]:first-child {
+      > img[align="left"]:first-child,
+      > .thumb-frame:first-child {
         float: none;
         display: block;
+        margin: 0 0 12px;
+      }
+
+      > img[align="left"]:first-child,
+      > .thumb-frame:first-child > img[align="left"] {
         width: auto;
         height: auto;
         max-width: 100%;
         max-height: 110px;
-        margin: 0 0 12px;
       }
 
       // 110px of logo plus a 12px gap plus four lines of text
-      &:has(> img[align="left"]:first-child) {
+      &:has(> img[align="left"]:first-child),
+      &:has(> .thumb-frame:first-child > img[align="left"]) {
         max-height: 13.6em;
       }
     }
