@@ -51,7 +51,7 @@ Click any protocol node to investigate it deeper: specifications, Nmap scripts, 
 #pe-tooltip .tt-name{font-weight:700;font-size:13px;margin-bottom:2px}
 #pe-tooltip .tt-desc{color:var(--t2);margin-bottom:4px}
 #pe-tooltip .tt-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--t3)}
-#pe-detail{position:fixed;top:0;right:0;width:min(440px,90vw);height:100vh;background:var(--s1);border-left:1px solid var(--bdr);box-shadow:-4px 0 20px rgba(0,0,0,.15);z-index:1000;transform:translateX(100%);transition:transform .25s ease;overflow-y:auto;padding:24px}
+#pe-detail{position:fixed;top:0;right:0;width:min(440px,90vw);height:100vh;background:var(--s1);border-left:1px solid var(--bdr);box-shadow:-4px 0 20px rgba(0,0,0,.15);z-index:1002;transform:translateX(100%);transition:transform .25s ease;overflow-y:auto;padding:24px}
 #pe-detail.open{transform:translateX(0)}
 #pe-detail .pd-close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;cursor:pointer;color:var(--t3);line-height:1}
 #pe-detail .pd-close:hover{color:var(--t1)}
@@ -127,7 +127,7 @@ Click any protocol node to investigate it deeper: specifications, Nmap scripts, 
 #pe-table-wrap .td-cat{display:inline-flex;align-items:center;gap:4px}
 #pe-table-wrap .td-cat .pe-dot{width:7px;height:7px;border-radius:50%}
 #pe-table-wrap .td-badge{display:inline-block;padding:1px 5px;border-radius:3px;font-size:11px;background:rgba(42,120,214,.1);color:var(--cat1);margin:0 2px}
-#pe-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:999}
+#pe-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:1001}
 </style>
 
 <div id="pe-search-wrap">
