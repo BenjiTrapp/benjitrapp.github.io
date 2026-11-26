@@ -183,7 +183,10 @@ h4 {
 }
 
 article.post {
-  background-color: #171e27;
+  // Exposed as a variable so a listing card can fade its clamped
+  // excerpt out to its own background. See the compact card rule below.
+  --card-bg: #171e27;
+  background-color: var(--card-bg);
   padding: 24px 28px;
   border-radius: 8px;
   border: 1px solid #30363d;
@@ -200,7 +203,10 @@ article.post {
 }
 
 article.memory {
-  background-color: #172427;
+  // Exposed as a variable so a listing card can fade its clamped
+  // excerpt out to its own background. See the compact card rule below.
+  --card-bg: #172427;
+  background-color: var(--card-bg);
   padding: 24px 28px;
   border-radius: 8px;
   border: 1px solid rgba(126, 231, 135, 0.2);
@@ -217,7 +223,10 @@ article.memory {
 }
 
 article.culture {
-  background-color: #0d2c40;
+  // Exposed as a variable so a listing card can fade its clamped
+  // excerpt out to its own background. See the compact card rule below.
+  --card-bg: #0d2c40;
+  background-color: var(--card-bg);
   padding: 24px 28px;
   border-radius: 8px;
   border: 1px solid rgba(79, 192, 141, 0.2);
@@ -234,7 +243,10 @@ article.culture {
 }
 
 article.defense {
-  background-color: #001b4c;
+  // Exposed as a variable so a listing card can fade its clamped
+  // excerpt out to its own background. See the compact card rule below.
+  --card-bg: #001b4c;
+  background-color: var(--card-bg);
   padding: 24px 28px;
   border-radius: 8px;
   border: 1px solid rgba(88, 166, 255, 0.2);
@@ -251,7 +263,10 @@ article.defense {
 }
 
 article.attack {
-  background-color: #381011;
+  // Exposed as a variable so a listing card can fade its clamped
+  // excerpt out to its own background. See the compact card rule below.
+  --card-bg: #381011;
+  background-color: var(--card-bg);
   padding: 24px 28px;
   border-radius: 8px;
   border: 1px solid rgba(248, 81, 73, 0.2);
