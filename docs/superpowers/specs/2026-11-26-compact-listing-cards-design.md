@@ -44,6 +44,28 @@ cards are the same shape.
   `devops.md`, `pensieve.md`) — CSS only, so one rule covers all five.
 - No change to excerpt generation, no `excerpt_separator` roll-out.
 
+## Known limits, measured
+
+The rule reaches the first excerpt paragraph. Classifying that paragraph across
+all 170 entries (`shapes.py` in the throwaway harness) gives:
+
+| Entries | First excerpt paragraph | What the card does |
+|---:|---|---|
+| 59 | a leading `<img align="left">` plus plain text | the compact card, as designed |
+| 42 | the same, plus a link, bold run or code span | the compact card; the inline markup stays inline |
+| 34 | plain text, no image | three clamped lines, full width |
+| 12 | text plus inline markup, no image | same |
+| 8 | a centred `<p align="center"><img width="600">` banner | **left alone** — the banner is the first paragraph there, and squeezing a 600px image into 76px makes a smear. `:not([align])` excludes it |
+| 11 | a heading, list, blockquote, table or fenced code | unchanged; `p:first-of-type` matches nothing |
+| 4 | an HTML comment | unchanged, so a near-empty card, exactly as today |
+
+So "cards look alike" holds for the 147 entries whose excerpt opens with a
+paragraph. The remaining 23 are unchanged rather than improved — no regression,
+but not a promise this rule keeps. Two of the 147
+(`_attacks/2022-05-20-edr-pennywise`, `_posts/2022-05-15-inspector-awsome`)
+open with `<img> <br><br>Text`, so the breaks eat two of the three lines and
+the card shows one line under a gap.
+
 ## Approaches
 
 Four were mocked up against the real markup and the real logos:
@@ -59,31 +81,33 @@ Chosen by the author from the interactive mockup: **C**.
 
 ## The how, as decided
 
-**The clamp has to sit on the paragraph.** The text after the image is a bare
-text node. Under `display: flex` it becomes an *anonymous* flex item, and
-anonymous boxes cannot be selected, so `-webkit-line-clamp` has nothing to
-attach to. Instead the paragraph itself gets `max-height` at an exact multiple
-of its line box (3 lines) plus `overflow: hidden`, which cuts between lines
-rather than through one. Verified against the real markup shape, not against the
-mockup's convenience wrapper.
+**The clamp has to sit on the paragraph, and the layout has to stay inline.**
+The text after the image is a bare text node. Under `display: flex` it becomes
+an *anonymous* flex item, and anonymous boxes cannot be selected, so
+`-webkit-line-clamp` has nothing to attach to. A first implementation therefore
+used a flex row with `max-height` — and a fresh review found that this tears
+54 of the 170 entries apart: every link, bold run and code span in the excerpt
+is a **child element**, so flex makes each one its own column and the sentence
+arrives as side-by-side fragments. The excerpt is laid out as inline text
+instead: `display: -webkit-box` with `-webkit-line-clamp: 3`, the thumbnail
+taken out of flow with `position: absolute` and the text indented past it with
+`padding-left`. The whole excerpt stays one text block, inline markup included.
+`max-height: 5.1em` rides along as the hard limit for any engine without
+line-clamp.
 
-**Two columns via flex.** `.entry > p:first-of-type { display: flex; gap: 16px;
-align-items: flex-start }` makes the image one item and the text the other, so
-nothing wraps under the logo. `float: none !important` is needed to beat the
-`align` attribute's presentational float.
+**The cut shows an ellipsis, not a gradient.** The first implementation faded
+the last line out to the card's colour through an `::after`. CSS cannot ask
+whether anything overflowed, so that gradient also dimmed the last line of the
+~22 image-less excerpts that were never cut, which made a complete sentence
+look truncated. `-webkit-line-clamp`'s ellipsis only appears when text really
+was removed. This is why the card's background does not need to be readable
+from inside the paragraph, and why no `--card-bg` variable exists.
 
 **The thumbnail is normalised**, 76×76 with `object-fit: contain`, a faint
 border, small padding and a dark tint behind it. The authors' 80–200px heights
-stop mattering, and non-square logos are letterboxed rather than cropped.
-
-**The fade is an `::after`, confined to the text column.** A `mask-image` on the
-paragraph was tried first and rejected: it fades the logo too, which is plainly
-visible on a card whose excerpt is shorter than the clamp. The replacement is an
-absolutely positioned `::after` with `linear-gradient(transparent,
-var(--card-bg))`, `left: 92px` when the paragraph has an image
-(`p:has(> img)`), `left: 0` when it does not. `--card-bg` is a new variable set
-on each of the five `article.*` rules beside their existing
-`background-color`, so each card type fades to its own colour.
+stop mattering, and non-square logos are letterboxed rather than cropped. The
+selector is `> img[align="left"]:first-child`: narrow enough that a centred
+hero banner and any future image placed after the text are left alone.
 
 **Compact means the title too**, scoped to listings: `h1` from 32px to 22px,
 card padding from `24px 28px` to `18px 20px`, `.read-more` from 14px to 12px.
