@@ -89,67 +89,85 @@ used a flex row with `max-height` — and a fresh review found that this tears
 54 of the 170 entries apart: every link, bold run and code span in the excerpt
 is a **child element**, so flex makes each one its own column and the sentence
 arrives as side-by-side fragments. The excerpt is laid out as inline text
-instead: `display: -webkit-box` with `-webkit-line-clamp`, the thumbnail
-taken out of flow with `position: absolute` and the text indented past it with
-`padding-left`. The whole excerpt stays one text block, inline markup included.
-`max-height`, a whole multiple of the line height, rides along as the hard limit for any engine without
-line-clamp.
+instead: a plain block with `max-height` at a whole multiple of the line
+height, so the cut lands between lines rather than through one. The whole
+excerpt stays one text block, inline markup included.
 
-**The cut shows an ellipsis, not a gradient.** The first implementation faded
-the last line out to the card's colour through an `::after`. CSS cannot ask
-whether anything overflowed, so that gradient also dimmed the last line of the
-~22 image-less excerpts that were never cut, which made a complete sentence
-look truncated. `-webkit-line-clamp`'s ellipsis only appears when text really
-was removed. This is why the card's background does not need to be readable
-from inside the paragraph, and why no `--card-bg` variable exists.
+**The cut carries no marker.** An earlier implementation faded the last line
+out to the card's colour through an `::after`; CSS cannot ask whether anything
+overflowed, so that gradient also dimmed the last line of the ~22 image-less
+excerpts that were never cut, making a complete sentence look truncated. A
+`-webkit-line-clamp` ellipsis solved that but needs `display: -webkit-box`,
+which ignores floats — and the float is what carries the logo's aspect ratio
+and the text indent. The cut is therefore clean and unmarked; READ MORE sits
+right beneath it. This is also why no `--card-bg` variable exists.
 
-**The logo keeps the size its entry wrote.** Each entry carries its own
-`height="…"` or `width="…"` on the leading image, and the listing honours it
-rather than flattening everything to one number: eight sizes are in use across
-the 101 entries that open with a logo — 150px (36×), 200px (35×), 120px (13×),
-160px (8×), 140px (3×), 180px (2×), 110px and 100px (1× each), plus two
-entries that write `width="200"`. `object-fit: contain` letterboxes each one
-into its square so a non-square logo is never cropped.
+**The logo floats at the size its entry wrote.** Each entry carries its own
+`height="…"` or `width="…"` on the leading image; the browser applies that as
+a presentational hint, and the other dimension follows the image's aspect
+ratio. The CSS deliberately sets neither — a `max-width` would fight the
+attribute's fixed height and squash the image rather than scale it.
 
-Behind it sits a spotlight: a radial gradient in the area's own colour,
+A float is what makes this work: it indents the text itself, so there is no
+`padding-left` to compute from a width CSS cannot know, and `overflow: hidden`
+on the paragraph makes it a block formatting context, so the float is contained
+and the paragraph is never shorter than the logo. The arc is worth recording:
+the float was the original problem (text wrapping back underneath it), and it
+is the solution — once the clamp guarantees the text never reaches past the
+logo's bottom.
+
+**Why a square thumbnail was wrong.** The first version put every logo in a
+square box with `object-fit: contain`. Measuring all 101 excerpt images shows
+why that failed:
+
+| Images | How much of a square box they fill |
+|---:|---|
+| 60 | ≥85% — square-ish logos, the box was fine |
+| 13 | 60–85% — noticeable bars |
+| 19 | <60% — a strip in a mostly empty box |
+| 9 | on external repos, not measurable here |
+
+The 19 are 16:9 screenshots, ten of them exactly 1408×768, filling 55% of
+their box. Those are the cards the author called out. With the float they
+render at their own ratio — a 1408×768 image written as `height="150"` is a
+275×150 banner, no bars at all.
+
+**Each logo size is paired with a clamp at least as tall as it.** Two reasons,
+both learned from a defect: `overflow: hidden` would otherwise clip the float,
+and every visible line has to *start* within the float's vertical span, which
+is what keeps the text from wrapping back underneath — the ragged step this
+whole rule exists to remove.
+
+| Logo | Clamp | Lines | Last line starts at |
+|---:|---:|---:|---:|
+| 200px | 11.9em = 214.2px | 7 | 183.6px |
+| 180px | 10.2em = 183.6px | 6 | 153.0px |
+| 160px | 10.2em = 183.6px | 6 | 153.0px |
+| 150px | 8.5em = 153.0px | 5 | 122.4px |
+| 140px | 8.5em = 153.0px | 5 | 122.4px |
+| 120px | 6.8em = 122.4px | 4 | 91.8px |
+| 110px | 6.8em = 122.4px | 4 | 91.8px |
+| 100px | 6.8em = 122.4px | 4 | 91.8px |
+
+**Two entries write a width instead of a height**
+(`trashpandapaws`, `vipertunnel`). CSS cannot know what height that produces,
+so the clamp could not be paired with it and the text wrapped back under the
+logo. Those two are given `height: 150px; width: auto` instead, which keeps
+the ratio and makes the geometry knowable.
+
+**On a phone the logo goes above the text.** Beside it, a 16:9 banner capped to
+40% of a 390px card is only about 68px tall, so the text wrapped back under it
+after three lines. Stacked, there is nothing to wrap around: the logo is capped
+at 110px tall, and the clamp grows to 13.6em to hold the logo, a 12px gap and
+four lines of text.
+
+Behind the logo sits a spotlight: a radial gradient in the area's own colour,
 darkened towards the edges, read from a `--thumb-glow` variable set on each of
 the five `article.*` rules (blog green, pensieve lime, culture teal, defense
-blue, offense red). This is worth doing because **79 of the 103 excerpt logos
-are PNGs with an alpha channel and 31 are not square**, so the light shows
-through the artwork and in the letterbox bars instead of hiding behind it. The
-selector is `> img[align="left"]:first-child`: narrow enough that a centred
+blue, offense red). **79 of the 103 excerpt logos are PNGs with an alpha
+channel**, so the light shows through the artwork rather than hiding behind it.
+The selector is `> img[align="left"]:first-child`: narrow enough that a centred
 hero banner and any future image placed after the text are left alone.
-
-**Each logo size is paired with a line count.** The logo's height is reserved
-with `min-height` on the very paragraph that `overflow: hidden` clips, so a
-logo taller than the clamped text makes the box clip *lower* than line-clamp
-cuts — and the next line peeks out from under the ellipsis. That is a real
-defect, seen twice during this work: first with a 128px logo against three
-lines, then while honouring the entries' own sizes. So every size gets the
-smallest whole number of lines that is at least as tall as it:
-
-| Logo | Lines | Text block | Slack |
-|---:|---:|---:|---:|
-| 200px | 7 | 214.2px | +14.2px |
-| 180px | 6 | 183.6px | +3.6px |
-| 160px | 6 | 183.6px | +23.6px |
-| 150px | 5 | 153.0px | +3.0px |
-| 140px | 5 | 153.0px | +13.0px |
-| 120px | 4 | 122.4px | +2.4px |
-| 110px | 4 | 122.4px | +12.4px |
-| 100px | 4 | 122.4px | +22.4px |
-
-A logo therefore comes with as much text beside it as it has room for. Where an
-excerpt is shorter than that, the card simply has space to its right — the
-author asked for the logo to win that trade.
-
-**The size rules live above the mobile breakpoint only.** A 200px logo on a
-390px phone leaves a sliver for the text, so phones use one size for all of
-them: 96px with five lines. The size rules are scoped into
-`@media screen and (min-width: 641px)` rather than overridden, because
-`:has(> img[height="200"]:first-child)` outranks any later selector that does
-not repeat the same `:has()` — the first attempt left the phone with a 200px
-logo and a 112px indent, so the text ran underneath it.
 
 **Compact means the title too**, scoped to listings: `h1` from 32px to 22px,
 card padding from `24px 28px` to `18px 20px`, `.read-more` from 14px to 12px.

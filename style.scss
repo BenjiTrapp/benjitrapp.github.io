@@ -320,39 +320,32 @@ article.page {
   // is the banner, not the intro, and squeezing it into a 76px box would turn
   // a readable image into a smear.
   .entry > p:first-of-type:not([align]) {
-    position: relative;
-    // Inline text, deliberately NOT a flex row: 54 of the repo's 170 opening
-    // paragraphs carry a link, a bold run or a code span, and as flex items
-    // each of those would become its own column and tear the sentence apart.
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    // The line-height is restated so the arithmetic below is local: the site's
-    // global `p { line-height: 1.7 }` would otherwise silently cut through a
-    // line. One line is 1.7em; `max-height` is always a whole multiple of it,
-    // and `-webkit-line-clamp` adds the ellipsis, which only shows up when
-    // something really was cut. `max-height` is also the hard limit for any
-    // engine without line-clamp.
+    // A clean cut between lines, not through one: `max-height` is always a
+    // whole multiple of the line height, restated here because the site's
+    // global `p { line-height: 1.7 }` is easy to change.
     line-height: 1.7;
     overflow: hidden;
-    // Default pair, for a logo whose entry carries no size attribute.
-    -webkit-line-clamp: 5;
+    // Default, for a logo whose entry carries no size attribute.
     max-height: 8.5em;
 
-    // The logo leaves the flow and the text is simply indented past it, so
-    // the whole excerpt stays one text block.
+    // The logo floats, so it keeps its own aspect ratio and indents the text
+    // itself. 19 of the 101 excerpt images are 16:9 screenshots — ten of them
+    // exactly 1408x768 — and a square box with `object-fit: contain` left them
+    // as a strip filling 55% of it. A float needs no box, no `padding-left`
+    // and no `min-height`: `overflow: hidden` above makes this paragraph a
+    // block formatting context, so the float is contained and the paragraph is
+    // never shorter than the logo.
     > img[align="left"]:first-child {
-      position: absolute;
-      left: 0;
-      top: 0;
-      float: none !important;
-      width: 150px;
-      height: 150px;
-      // Letterbox rather than crop: the logos are rarely square.
-      object-fit: contain;
+      float: left;
+      margin: 0 16px 0 0;
+      // No width or height here on purpose: the entry's own `height="…"` or
+      // `width="…"` attribute is a presentational hint the browser already
+      // applies, and the other dimension follows the image's aspect ratio. A
+      // CSS `max-width` would fight that — with the attribute's height fixed,
+      // a clamped width squashes the image instead of scaling it.
       // A spotlight from above in the area's own colour, darkened towards the
-      // edges. 79 of the 103 excerpt logos are PNGs with an alpha channel and
-      // 31 are not square, so this shows through the artwork and in the
-      // letterbox bars instead of hiding behind it.
+      // edges. 79 of the 103 excerpt logos are PNGs with an alpha channel, so
+      // this shows through the artwork rather than hiding behind it.
       background-color: #06080b;
       background-image: radial-gradient(circle at 50% 42%,
           var(--thumb-glow, rgba(126, 231, 135, 0.26)),
@@ -361,60 +354,64 @@ article.page {
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 8px;
       padding: 6px;
-      margin: 0;
-    }
-
-    &:has(> img[align="left"]:first-child) {
-      padding-left: 166px; // 150px + a 16px gap
-      min-height: 150px;
     }
 
     // Every entry writes its own logo size into the markup, so the listing
     // honours it instead of flattening all of them to one number. Each size is
     // paired with the number of text lines whose block is at least as tall as
-    // the logo: the logo's height is reserved with `min-height` on the very
-    // paragraph that `overflow: hidden` clips, so a logo taller than the
-    // clamped text would make the box clip lower than line-clamp cuts — and
-    // the next line would peek out from under the ellipsis.
+    // the logo, for two reasons: `overflow: hidden` would otherwise clip the
+    // float, and every visible line has to start within the float's vertical
+    // span — that is what keeps the text from wrapping back underneath the
+    // logo, which is the ragged step this whole rule exists to remove.
     // 8 sizes are in use across the 101 entries that open with a logo.
     //
     // Above the mobile breakpoint only: a phone is far too narrow for a 200px
     // logo, and these selectors are specific enough to outrank a later
     // override, so they are kept out of its way entirely.
     @media screen and (min-width: 641px) {
-      @each $px, $pair in (200: (7, 11.9em), 180: (6, 10.2em), 160: (6, 10.2em),
-                           150: (5, 8.5em), 140: (5, 8.5em), 120: (4, 6.8em),
-                           110: (4, 6.8em), 100: (4, 6.8em)) {
-        $lines: nth($pair, 1);
-        $max: nth($pair, 2);
-
-        &:has(> img[height="#{$px}"]:first-child),
-        &:has(> img[width="#{$px}"]:first-child) {
-          -webkit-line-clamp: $lines;
+      @each $px, $max in (200: 11.9em, 180: 10.2em, 160: 10.2em, 150: 8.5em,
+                          140: 8.5em, 120: 6.8em, 110: 6.8em, 100: 6.8em) {
+        &:has(> img[height="#{$px}"]:first-child) {
           max-height: $max;
-          min-height: #{$px}px;
-          padding-left: #{$px + 16}px;
+        }
+      }
 
-          > img:first-child {
-            width: #{$px}px;
-            height: #{$px}px;
-          }
+      // Two entries write a `width` instead of a `height`
+      // (`trashpandapaws`, `vipertunnel`). CSS cannot know what height that
+      // produces — it depends on the image's aspect ratio — so the clamp
+      // could not be paired with it, and the text wrapped back under the
+      // logo. Those two are given a height instead, which keeps the ratio and
+      // makes the geometry knowable: 150px against five lines.
+      &:has(> img[width]:first-child) {
+        max-height: 8.5em;
+
+        > img:first-child {
+          width: auto;
+          height: 150px;
         }
       }
     }
 
-    // A phone is too narrow to honour a 200px logo — that would leave a
-    // sliver for the text. One size for all of them there, and five lines,
-    // because the column is roughly half as wide.
+    // A phone is too narrow for text beside a logo: a 16:9 banner capped to
+    // 40% of the card is only about 68px tall, so the text wrapped back under
+    // it after three lines — the very step this rule exists to remove. The
+    // logo goes above the text there instead, which also suits a banner.
     @include mobile {
-      &:has(> img[align="left"]:first-child) {
-        padding-left: 112px; // 96px + the 16px gap
-        min-height: 96px;
-      }
+      max-height: 8.5em; // five lines, when there is no logo
 
       > img[align="left"]:first-child {
-        width: 96px;
-        height: 96px;
+        float: none;
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 110px;
+        margin: 0 0 12px;
+      }
+
+      // 110px of logo plus a 12px gap plus four lines of text
+      &:has(> img[align="left"]:first-child) {
+        max-height: 13.6em;
       }
     }
   }
