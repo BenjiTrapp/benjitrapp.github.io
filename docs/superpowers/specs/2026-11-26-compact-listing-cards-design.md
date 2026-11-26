@@ -2,7 +2,7 @@
 
 Date: 2026-11-26
 Size: small change
-Files under change: `style.scss` only
+Files under change: `style.scss`, `js/image-loading.js` (new), `_layouts/default.html` (one script tag)
 
 ## Intent and why
 
@@ -168,6 +168,37 @@ blue, offense red). **79 of the 103 excerpt logos are PNGs with an alpha
 channel**, so the light shows through the artwork rather than hiding behind it.
 The selector is `> img[align="left"]:first-child`: narrow enough that a centred
 hero banner and any future image placed after the text are left alone.
+
+**A shimmer stands in while the image loads.** The excerpt images are large —
+`splunk-cheatsheet.png` alone is 2.3 MB — and the browser paints them line by
+line from the top, which is visible for seconds. `js/image-loading.js` wraps
+each listing thumbnail in a `.thumb-frame`; the stylesheet holds the image at
+`opacity: 0` until the frame gets `is-loaded`, and fills the frame with a light
+sweep in the area's own colour meanwhile. The half-painted image therefore
+never reaches the screen.
+
+Measured against a throttled server (0.6s per 64 KB chunk, so the 2.3 MB
+screenshot takes 21.9s):
+
+| Time | Frame | Shimmer | Image opacity |
+|---|---|---|---|
+| 1ms | 263×150 | on | 0 |
+| 600ms | 263×150 | on | 0 |
+| 3000ms | 263×150 | on | 0 |
+| 21904ms (loaded) | 263×150 | off | fading to 1 |
+
+The frame is already the right size in the first frame of the page, because the
+image's header arrives in the first chunk and `opacity: 0` does not affect
+layout — so there is no reflow when the image appears either.
+
+The wrapper is added by script rather than in the layout because the excerpt is
+generated from each entry's own markup, which this change must not touch. Every
+rule is therefore written for both shapes — a bare image and a wrapped one — so
+with JavaScript off the card looks exactly as it does now, only without the
+shimmer. `prefers-reduced-motion` gets the plain plate with no sweep.
+
+The author chose to keep the spotlight's intensity as it was, having seen
+stronger variants side by side.
 
 **Compact means the title too**, scoped to listings: `h1` from 32px to 22px,
 card padding from `24px 28px` to `18px 20px`, `.read-more` from 14px to 12px.
