@@ -34,16 +34,23 @@
           </button>
 
           <nav id="main-nav">
-            <a href="{{ site.baseurl }}/">Blog</a>
-            <a href="{{ site.baseurl }}/pensieve">Pensieve</a>
-            <a href="{{ site.baseurl }}/attack">Offense</a>
-            <a href="{{ site.baseurl }}/defend">Defense</a>
-            <a href="{{ site.baseurl }}/devops">Culture</a>
-            <a href="{{ site.baseurl }}/about">About</a>
+            {% include nav-links.html %}
           </nav>
         </header>
       </div>
       <!-- Reading progress (visible on smartphones only, styled in style.scss) -->
+      <div class="reading-progress"><span></span></div>
+    </div>
+
+    <!-- Compact masthead: slides in once the big header has scrolled away.
+         A sibling of .wrapper-masthead on purpose — the masthead's reveal
+         transform would capture a fixed-position child. -->
+    <div class="compact-masthead" aria-hidden="true">
+      <div class="container">
+        <img class="compact-avatar" src="{{ site.avatar }}" alt="" />
+        <span class="compact-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></span>
+        <nav class="compact-nav" aria-label="Compact navigation">{% include nav-links.html %}</nav>
+      </div>
       <div class="reading-progress"><span></span></div>
     </div>
 
