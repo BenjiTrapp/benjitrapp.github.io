@@ -365,6 +365,22 @@ article.page {
     &:has(> img)::after {
       left: 92px;
     }
+
+    // On a phone the text column is roughly half as wide, so three lines carry
+    // about a dozen words. Five lines (5 × 1.7) and a smaller thumbnail.
+    @include mobile {
+      max-height: 8.5em;
+
+      > img {
+        flex-basis: 64px;
+        width: 64px;
+        height: 64px;
+      }
+
+      &:has(> img)::after {
+        left: 80px; // 64px + the 16px gap
+      }
+    }
   }
 }
 
