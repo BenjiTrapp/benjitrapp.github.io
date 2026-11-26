@@ -326,16 +326,17 @@ article.page {
     // each of those would become its own column and tear the sentence apart.
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    // Four lines, which is also what the 120px logo beside them needs. The
-    // line-height is restated so the arithmetic is local: the site's global
-    // `p { line-height: 1.7 }` would otherwise silently cut through a line.
-    // 4 × 1.7 = 6.8em is the hard limit for engines without line-clamp; where
-    // line-clamp works it also adds the ellipsis, which only shows up when
-    // something really was cut.
+    // The line-height is restated so the arithmetic below is local: the site's
+    // global `p { line-height: 1.7 }` would otherwise silently cut through a
+    // line. One line is 1.7em; `max-height` is always a whole multiple of it,
+    // and `-webkit-line-clamp` adds the ellipsis, which only shows up when
+    // something really was cut. `max-height` is also the hard limit for any
+    // engine without line-clamp.
     line-height: 1.7;
-    max-height: 6.8em;
     overflow: hidden;
+    // Default pair, for a logo whose entry carries no size attribute.
+    -webkit-line-clamp: 5;
+    max-height: 8.5em;
 
     // The logo leaves the flow and the text is simply indented past it, so
     // the whole excerpt stays one text block.
@@ -344,10 +345,9 @@ article.page {
       left: 0;
       top: 0;
       float: none !important;
-      width: 120px;
-      height: 120px;
-      // Letterbox rather than crop: the logos run from 80 to 200px tall and
-      // are rarely square.
+      width: 150px;
+      height: 150px;
+      // Letterbox rather than crop: the logos are rarely square.
       object-fit: contain;
       // A spotlight from above in the area's own colour, darkened towards the
       // edges. 79 of the 103 excerpt logos are PNGs with an alpha channel and
@@ -365,27 +365,56 @@ article.page {
     }
 
     &:has(> img[align="left"]:first-child) {
-      padding-left: 136px; // 120px thumbnail + a 16px gap
-      // Never taller than the clamped text block above (4 × 1.7em = 6.8em),
-      // or `overflow: hidden` would clip lower than line-clamp cuts and the
-      // fifth line would peek out under the ellipsis.
-      min-height: 120px;
+      padding-left: 166px; // 150px + a 16px gap
+      min-height: 150px;
     }
 
-    // On a phone the text column is roughly half as wide, so three lines carry
-    // about a dozen words. Five lines, and a thumbnail that leaves room for them.
+    // Every entry writes its own logo size into the markup, so the listing
+    // honours it instead of flattening all of them to one number. Each size is
+    // paired with the number of text lines whose block is at least as tall as
+    // the logo: the logo's height is reserved with `min-height` on the very
+    // paragraph that `overflow: hidden` clips, so a logo taller than the
+    // clamped text would make the box clip lower than line-clamp cuts — and
+    // the next line would peek out from under the ellipsis.
+    // 8 sizes are in use across the 101 entries that open with a logo.
+    //
+    // Above the mobile breakpoint only: a phone is far too narrow for a 200px
+    // logo, and these selectors are specific enough to outrank a later
+    // override, so they are kept out of its way entirely.
+    @media screen and (min-width: 641px) {
+      @each $px, $pair in (200: (7, 11.9em), 180: (6, 10.2em), 160: (6, 10.2em),
+                           150: (5, 8.5em), 140: (5, 8.5em), 120: (4, 6.8em),
+                           110: (4, 6.8em), 100: (4, 6.8em)) {
+        $lines: nth($pair, 1);
+        $max: nth($pair, 2);
+
+        &:has(> img[height="#{$px}"]:first-child),
+        &:has(> img[width="#{$px}"]:first-child) {
+          -webkit-line-clamp: $lines;
+          max-height: $max;
+          min-height: #{$px}px;
+          padding-left: #{$px + 16}px;
+
+          > img:first-child {
+            width: #{$px}px;
+            height: #{$px}px;
+          }
+        }
+      }
+    }
+
+    // A phone is too narrow to honour a 200px logo — that would leave a
+    // sliver for the text. One size for all of them there, and five lines,
+    // because the column is roughly half as wide.
     @include mobile {
-      -webkit-line-clamp: 5;
-      max-height: 8.5em;
+      &:has(> img[align="left"]:first-child) {
+        padding-left: 112px; // 96px + the 16px gap
+        min-height: 96px;
+      }
 
       > img[align="left"]:first-child {
         width: 96px;
         height: 96px;
-      }
-
-      &:has(> img[align="left"]:first-child) {
-        padding-left: 112px; // 96px + the 16px gap
-        min-height: 96px;
       }
     }
   }
