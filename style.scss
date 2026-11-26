@@ -92,6 +92,11 @@ body.page-leaving {
     transform: none !important;
     transition: none !important;
   }
+
+  // The compact masthead still appears and disappears, just without the slide.
+  .compact-masthead {
+    transition: none !important;
+  }
 }
 // Syntax highlighting @import is at the bottom of this file
 
@@ -111,6 +116,14 @@ $green-glow: rgba(23, 254, 51, 0.15);
 html {
   font-size: 100%;
   scroll-behavior: smooth;
+}
+
+// An anchor jump must not park its heading underneath the compact masthead.
+// Mobile has its own fixed header and its own spacing, so it is left alone.
+@media screen and (min-width: 641px) {
+  html {
+    scroll-padding-top: 56px;
+  }
 }
 
 body {
@@ -652,7 +665,7 @@ tbody tr:nth-child(even) {
   }
 }
 
-nav {
+.masthead nav {
   float: right;
   margin-top: 23px;
   font-family: $helveticaNeue;
@@ -718,9 +731,131 @@ nav {
   }
 }
 
-// Reading progress bar: hidden by default, only shown in the mobile header.
+// Reading progress bar: hidden wherever it is dropped into the page, and
+// switched back on by the two headers that carry one — the compact masthead
+// below, and the pinned smartphone header further down.
 .reading-progress {
   display: none;
+}
+
+// ==========================================================================
+// Compact masthead: slides in from the top once the big header has scrolled
+// away, carrying the reading progress bar along its bottom edge. Lives above
+// the mobile breakpoint only; the smartphone has its own pinned header.
+// A sibling of .wrapper-masthead in the layout, never a child: the masthead's
+// reveal animation would otherwise become the containing block for this
+// fixed element.
+// ==========================================================================
+.compact-masthead {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(13, 17, 23, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid $gray-border;
+  // Parked just above the viewport. `visibility` rather than opacity alone,
+  // so the duplicated nav links stay out of the tab order while parked.
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform 0.28s $reveal-ease, visibility 0.28s $reveal-ease;
+
+  &.is-visible {
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  > .container {
+    display: flex;
+    align-items: center;
+    padding: 8px 20px;
+  }
+
+  .compact-avatar {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    margin-right: 12px;
+    border-radius: 50%;
+    border: 1px solid $gray-border;
+  }
+
+  .compact-name {
+    font-family: $helveticaNeue;
+    font-size: 17px;
+    font-weight: 700;
+    color: $green-accent;
+    white-space: nowrap;
+
+    a {
+      color: inherit;
+    }
+  }
+
+  .compact-nav {
+    margin-left: auto;
+    white-space: nowrap;
+
+    a {
+      font-family: $helveticaNeue;
+      font-size: 15px;
+      font-weight: 500;
+      color: #8b949e;
+      margin-left: 18px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        color: $green-accent;
+        background: rgba(23, 254, 51, 0.1);
+      }
+    }
+  }
+
+  // The progress bar itself. No enlarged ::before hit area like the mobile
+  // one has: fingers need it, a mouse does not, and it would swallow clicks
+  // meant for the page underneath.
+  .reading-progress {
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: -1px; // sits on the border rather than above it
+    width: 100%;
+    height: 3px;
+    background: rgba(48, 54, 61, 0.5);
+    cursor: pointer;
+    touch-action: none;
+
+    > span {
+      display: block;
+      height: 100%;
+      width: 0;
+      // Gradient anchored to the full viewport width, so the leading edge
+      // colour reflects how far through the page you are.
+      background-image: linear-gradient(90deg, #58a6ff 0%, #7ee787 55%, #17fe33 100%);
+      background-size: 100vw 100%;
+      background-repeat: no-repeat;
+      box-shadow: 0 0 8px rgba(23, 254, 51, 0.5);
+    }
+  }
+
+  // Tablet range: six links plus the avatar have to stay on one line.
+  @include tablet {
+    .compact-nav a {
+      font-size: 13px;
+      margin-left: 12px;
+      padding: 6px 8px;
+    }
+  }
+
+  @media screen and (max-width: 760px) {
+    .compact-name {
+      display: none;
+    }
+  }
 }
 
 // ==========================================================================
@@ -799,7 +934,7 @@ nav {
   }
 
   // The menu opens as a panel dropping down from the pinned bar.
-  nav {
+  .masthead nav {
     position: absolute;
     top: 100%;
     left: 0;
@@ -847,6 +982,11 @@ nav {
       background-repeat: no-repeat;
       box-shadow: 0 0 8px rgba(23, 254, 51, 0.5);
     }
+  }
+
+  // The smartphone keeps its own pinned header, so the compact one stays out.
+  .compact-masthead {
+    display: none;
   }
 
   // Push the page content clear of the fixed header.
