@@ -14,22 +14,43 @@
 $reveal-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
 // Initial page fade-in.
-// The fallback animation guarantees the page becomes visible (with a real
-// fade, not a hard pop) even if JS is slow or fails to run.
+//
+// This runs from CSS, not from a class JavaScript adds, and that is the whole
+// point: `page-transitions.js` used to set `body.page-loaded` about 7ms in,
+// before the browser had resolved the body's `opacity: 0` for a first paint.
+// A transition with no painted start value does not animate — it jumps — so
+// the fade was never actually visible. An animation declared here is part of
+// the first frame and therefore always runs.
 @keyframes page-fade-in {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
 
-body {
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  animation: page-fade-in 0.5s ease 1s forwards;
+// Slide-up for the content blocks, same reasoning.
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
 }
 
+// What gets the entry animation. `:not(:has(> article))` keeps a listing
+// wrapper out of it, because its cards animate individually just below;
+// an article or an about page is matched instead.
+$entry-targets: ".wrapper-masthead, #main > *:not(:has(> article)), " +
+                ".posts > .post, .attacks > .attack, .defenses > .defense, " +
+                ".cultures > .culture, .memories > .memory";
+
+body {
+  opacity: 0;
+  animation: page-fade-in 0.45s $reveal-ease both;
+}
+
+// Set by `js/page-transitions.js` once the fade above has finished, so the
+// leave transition has a painted value to animate away from. Setting it any
+// earlier cancels the fade.
 body.page-loaded {
   opacity: 1;
   animation: none;
+  transition: opacity 0.26s ease;
 }
 
 // Quick, clean cross-fade out when navigating to another internal page.
@@ -38,36 +59,39 @@ body.page-leaving {
   transition: opacity 0.26s ease;
 }
 
-// Staggered reveal animations (slide-up + fade-in) for above-the-fold content.
-// Note: the settled state uses `transform: none` (not translateY(0)) and no
-// `will-change`, so a finished reveal leaves no lingering transform. A lingering
-// transform would turn the element into the containing block for any
-// `position: fixed` descendant (e.g. the Protocol Explorer detail panel),
-// breaking full-screen overlays inside post content.
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.5s $reveal-ease,
-              transform 0.5s $reveal-ease;
+// Staggered reveal for above-the-fold content. Declared here rather than
+// applied by script, for the reason given at `page-fade-in`: a class added
+// after the first paint animates *away* from what is already on screen, so the
+// old version faded the cards out for two frames and then cancelled itself.
+#{$entry-targets} {
+  animation: reveal-up 0.5s $reveal-ease both;
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: none;
+.wrapper-masthead {
+  animation-delay: 0.05s;
 }
 
-// Stagger delays for sequential appearance — kept tight so the page settles fast.
-@for $i from 1 through 8 {
-  .reveal.reveal-delay-#{$i} {
-    transition-delay: #{$i * 0.05}s;
+#main > *:not(:has(> article)) {
+  animation-delay: 0.1s;
+}
+
+// A listing's first four cards arrive one after another; everything below the
+// fold is left to the scroll-triggered reveal, which `page-transitions.js`
+// still drives.
+.posts > .post,
+.attacks > .attack,
+.defenses > .defense,
+.cultures > .culture,
+.memories > .memory {
+  @for $i from 1 through 4 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{0.05 + $i * 0.06}s;
+    }
   }
-}
 
-// A light sweep across a listing thumbnail while its image decodes. Driven by
-// `js/image-loading.js`, which removes it the moment the image is ready.
-@keyframes thumb-shimmer {
-  from { background-position: -120% 0; }
-  to   { background-position: 220% 0; }
+  &:nth-child(n + 5) {
+    animation: none;
+  }
 }
 
 // Scroll-triggered reveal for below-the-fold content.
@@ -83,6 +107,13 @@ body.page-leaving {
   transform: none;
 }
 
+// A light sweep across a listing thumbnail while its image decodes. Driven by
+// `js/image-loading.js`, which removes it the moment the image is ready.
+@keyframes thumb-shimmer {
+  from { background-position: -120% 0; }
+  to   { background-position: 220% 0; }
+}
+
 // Respect users who prefer reduced motion: show everything immediately,
 // no fades, slides or transition delays.
 @media (prefers-reduced-motion: reduce) {
@@ -93,10 +124,11 @@ body.page-leaving {
     transition: none !important;
   }
 
-  .reveal,
+  #{$entry-targets},
   .scroll-reveal {
     opacity: 1 !important;
     transform: none !important;
+    animation: none !important;
     transition: none !important;
   }
 

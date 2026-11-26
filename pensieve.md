@@ -44,7 +44,7 @@ SimpleJekyllSearch({
       <h1><a href="{{ site.baseurl }}{{ memory.url }}">{{ memory.title }}</a></h1>
 
       <div class="entry">
-        {{ memory.excerpt }}
+        {% include excerpt.html html=memory.excerpt index=forloop.index %}
       </div>
 
       <a href="{{ site.baseurl }}{{ memory.url }}" class="read-more">Read More</a>

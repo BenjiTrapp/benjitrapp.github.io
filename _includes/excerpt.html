@@ -1,0 +1,21 @@
+{%- comment -%}
+Renders a listing card's excerpt.
+
+Two attributes are added to the leading image that the entries themselves do
+not carry. They have to be in the served HTML rather than set by script: the
+browser's preload scanner starts fetching images while the document is still
+parsing, long before any JavaScript runs, so an attribute added later comes
+too late to change anything.
+
+  decoding="async"  keeps image decoding off the main thread
+  loading="lazy"    only from the fifth card down. The first four are at or
+                    near the top of the page, and deferring those would make
+                    the page slower, not faster.
+
+Parameters: html (the excerpt), index (1-based position in the listing).
+{%- endcomment -%}
+{%- if include.index > 4 -%}
+{{ include.html | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
+{%- else -%}
+{{ include.html | replace: '<img ', '<img decoding="async" ' }}
+{%- endif -%}

@@ -16,7 +16,7 @@ layout: default
       <h1><a href="{{ site.baseurl }}{{ culture.url }}">{{ culture.title }}</a></h1>
 
       <div class="entry">
-        {{ culture.excerpt }}
+        {% include excerpt.html html=culture.excerpt index=forloop.index %}
       </div>
 
       <a href="{{ site.baseurl }}{{ culture.url }}" class="read-more">Read More</a>
