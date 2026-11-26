@@ -4,64 +4,63 @@
   var prefersReducedMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Auto-assign reveal classes to main content sections on load
-  function assignRevealClasses() {
-    // Header area
-    var masthead = document.querySelector('.wrapper-masthead');
-    if (masthead) {
-      masthead.classList.add('reveal', 'reveal-delay-1');
-    }
+  // The entry animations live in style.scss and run from the first painted
+  // frame. This file must not add a class that cancels them: an earlier
+  // version set `body.page-loaded` about 7ms in, which replaced the running
+  // fade with `opacity: 1` before anything had been painted, so the page
+  // popped instead of fading. `page-loaded` is now set only once the fade has
+  // finished, because the leave transition needs a painted value to animate
+  // away from.
+  function markLoaded() {
+    document.body.classList.add('page-loaded');
+  }
 
-    // Main content area
+  if (prefersReducedMotion) {
+    markLoaded();
+  } else {
+    var armed = true;
+    var finish = function (e) {
+      // Only the body's own fade, not an animation bubbling up from a card.
+      if (e && e.target !== document.body) return;
+      if (!armed) return;
+      armed = false;
+      markLoaded();
+    };
+    document.addEventListener('animationend', finish);
+    // Belt and braces: if the animation never reports (hidden tab, an engine
+    // that skipped it), the page must still become leavable.
+    window.setTimeout(function () { finish(null); }, 1200);
+  }
+
+  // Below-the-fold content is still revealed on scroll. Unlike the entry
+  // animation this may be assigned from script: these elements are off screen
+  // when the class lands, so the step to the hidden state is never seen.
+  function assignScrollReveal() {
     var main = document.getElementById('main');
     if (main) {
-      // If the page has a post listing, stagger individual posts
-      var posts = main.querySelector('.posts');
-      if (posts) {
-        var articles = posts.querySelectorAll('article.post');
-        for (var i = 0; i < articles.length; i++) {
-          if (i < 4) {
-            // First few posts: immediate stagger (above the fold)
-            articles[i].classList.add('reveal', 'reveal-delay-' + (i + 2));
-          } else {
-            // Rest: scroll-triggered
-            articles[i].classList.add('scroll-reveal');
-          }
-        }
-      } else {
-        // Single page/post content: stagger direct children
-        var children = main.children;
-        for (var i = 0; i < children.length; i++) {
-          var delay = Math.min(i + 2, 8);
-          children[i].classList.add('reveal', 'reveal-delay-' + delay);
-        }
+      var cards = main.querySelectorAll(
+        '.posts > .post, .attacks > .attack, .defenses > .defense,' +
+        '.cultures > .culture, .memories > .memory'
+      );
+      // The first four animate from CSS; the rest wait for the viewport.
+      for (var i = 4; i < cards.length; i++) {
+        cards[i].classList.add('scroll-reveal');
       }
     }
 
-    // Footer
     var footer = document.querySelector('.wrapper-footer');
     if (footer) {
       footer.classList.add('scroll-reveal');
     }
   }
 
-  // Trigger visibility for above-the-fold reveal elements
-  function showRevealElements() {
-    var reveals = document.querySelectorAll('.reveal');
-    for (var i = 0; i < reveals.length; i++) {
-      reveals[i].classList.add('visible');
-    }
-  }
-
-  // Show every reveal/scroll-reveal element at once (no animation path)
   function showEverything() {
-    var els = document.querySelectorAll('.reveal, .scroll-reveal');
+    var els = document.querySelectorAll('.scroll-reveal');
     for (var i = 0; i < els.length; i++) {
       els[i].classList.add('visible');
     }
   }
 
-  // Intersection Observer for scroll-triggered elements
   function initScrollReveal() {
     var scrollElements = document.querySelectorAll('.scroll-reveal');
     if (!scrollElements.length) return;
@@ -83,38 +82,20 @@
         observer.observe(el);
       });
     } else {
-      // Fallback: show all immediately
-      scrollElements.forEach(function (el) {
-        el.classList.add('visible');
-      });
+      showEverything();
     }
   }
 
-  // Reveal the page. The body fade-in and the staggered content reveal are
-  // started together (overlapping) rather than in sequence, so the page
-  // settles quickly and cleanly even when the network was slow.
-  function revealPage() {
-    assignRevealClasses();
-    document.body.classList.add('page-loaded');
-
-    if (prefersReducedMotion) {
-      showEverything();
-      return;
-    }
-
-    // Two frames: let the browser paint the initial (hidden) state once,
-    // then flip elements to visible so the CSS transition actually runs.
-    requestAnimationFrame(function () {
-      requestAnimationFrame(showRevealElements);
-    });
+  function start() {
+    if (prefersReducedMotion) return;
+    assignScrollReveal();
     initScrollReveal();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', revealPage);
+    document.addEventListener('DOMContentLoaded', start);
   } else {
-    // Script ran after the document was already parsed
-    revealPage();
+    start();
   }
 
   // Fade out before leaving (internal navigation only)
@@ -135,8 +116,7 @@
 
     e.preventDefault();
 
-    document.body.classList.remove('page-loaded');
-    document.body.classList.add('page-leaving');
+    document.body.classList.add('page-loaded', 'page-leaving');
 
     setTimeout(function () {
       window.location.href = href;
@@ -147,7 +127,6 @@
   window.addEventListener('pageshow', function (e) {
     if (e.persisted) {
       document.body.classList.remove('page-leaving');
-      assignRevealClasses();
       document.body.classList.add('page-loaded');
       showEverything();
     }

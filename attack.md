@@ -16,7 +16,7 @@ layout: default
       <h1><a href="{{ site.baseurl }}{{ attack.url }}">{{ attack.title }}</a></h1>
 
       <div class="entry">
-        {{ attack.excerpt }}
+        {% include excerpt.html html=attack.excerpt index=forloop.index %}
       </div>
 
       <a href="{{ site.baseurl }}{{ attack.url }}" class="read-more">Read More</a>
