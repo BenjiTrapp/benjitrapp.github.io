@@ -63,8 +63,8 @@ So "cards look alike" holds for the 147 entries whose excerpt opens with a
 paragraph. The remaining 23 are unchanged rather than improved — no regression,
 but not a promise this rule keeps. Two of the 147
 (`_attacks/2022-05-20-edr-pennywise`, `_posts/2022-05-15-inspector-awsome`)
-open with `<img> <br><br>Text`, so the breaks eat two of the three lines and
-the card shows one line under a gap.
+open with `<img> <br><br>Text`, so the breaks eat two of the four lines and
+the card shows less text under a gap.
 
 ## Approaches
 
@@ -75,7 +75,7 @@ Four were mocked up against the real markup and the real logos:
 | Leave it | Costs nothing, keeps the ragged step and the mismatched heights. |
 | **A — two columns** | Logo and text as separate columns, nothing wraps under. Honest and minimal, but cards stay as tall as the excerpt, so the list stays long. |
 | **B — logo above the text** | Calmest, identical on phones, no text edges at all — but every card grows by the logo's height. |
-| **C — compact card** (chosen) | 76px thumbnail, smaller title, text cut after three lines. Turns the listings into something scannable; the full intro is then only in the article. |
+| **C — compact card** (chosen) | a large thumbnail, smaller title, text cut after a few lines. Turns the listings into something scannable; the full intro is then only in the article. |
 
 Chosen by the author from the interactive mockup: **C**.
 
@@ -89,10 +89,10 @@ used a flex row with `max-height` — and a fresh review found that this tears
 54 of the 170 entries apart: every link, bold run and code span in the excerpt
 is a **child element**, so flex makes each one its own column and the sentence
 arrives as side-by-side fragments. The excerpt is laid out as inline text
-instead: `display: -webkit-box` with `-webkit-line-clamp: 3`, the thumbnail
+instead: `display: -webkit-box` with `-webkit-line-clamp: 4`, the thumbnail
 taken out of flow with `position: absolute` and the text indented past it with
 `padding-left`. The whole excerpt stays one text block, inline markup included.
-`max-height: 5.1em` rides along as the hard limit for any engine without
+`max-height: 6.8em` rides along as the hard limit for any engine without
 line-clamp.
 
 **The cut shows an ellipsis, not a gradient.** The first implementation faded
@@ -103,11 +103,27 @@ look truncated. `-webkit-line-clamp`'s ellipsis only appears when text really
 was removed. This is why the card's background does not need to be readable
 from inside the paragraph, and why no `--card-bg` variable exists.
 
-**The thumbnail is normalised**, 76×76 with `object-fit: contain`, a faint
-border, small padding and a dark tint behind it. The authors' 80–200px heights
-stop mattering, and non-square logos are letterboxed rather than cropped. The
+**The thumbnail is normalised and lit.** 120px square on desktop, 96px on
+phones, with `object-fit: contain` so the authors' 80–200px heights stop
+mattering and non-square logos are letterboxed rather than cropped. Behind it
+sits a spotlight: a radial gradient in the area's own colour, darkened towards
+the edges, read from a `--thumb-glow` variable set on each of the five
+`article.*` rules (blog green, pensieve lime, culture teal, defense blue,
+offense red). This is worth doing because **79 of the 103 excerpt logos are
+PNGs with an alpha channel and 31 are not square**, so the light shows through
+the artwork and in the letterbox bars instead of hiding behind it. The
 selector is `> img[align="left"]:first-child`: narrow enough that a centred
 hero banner and any future image placed after the text are left alone.
+
+**The logo may never be taller than the clamped text beside it.** A first
+attempt used the 128px the author picked in the mockup against a three-line
+clamp. Because the logo's height is reserved with `min-height` on the same
+paragraph that `overflow: hidden` clips, a `min-height` above the clamp's own
+height makes the box clip *lower* than line-clamp cuts — so a fourth line
+peeked out underneath the ellipsis. The sizes therefore come in pairs: four
+lines (6.8em = 122.4px) carry a 120px logo, five lines (8.5em = 153px) carry
+the 96px phone logo. Keeping the full 128px would mean five lines of text on
+desktop too, which works against a compact card.
 
 **Compact means the title too**, scoped to listings: `h1` from 32px to 22px,
 card padding from `24px 28px` to `18px 20px`, `.read-more` from 14px to 12px.
@@ -118,13 +134,15 @@ Without this the card is a small thumbnail under a huge headline.
 `.cultures > .culture`, `.memories > .memory` — never bare `article.post`,
 which the article page also uses.
 
-**Phones get five lines, not three** (my call): below 640px the text column is
-roughly half as wide, so three lines carry about twelve words. The thumbnail
-drops to 64px there.
+**Phones get five lines, not four** (my call): below 640px the text column is
+roughly half as wide, so four lines carry about fifteen words. The thumbnail
+drops to 96px there, which the five-line block (153px) comfortably clears.
 
-**`:has()` is the one modern feature used.** Where it is unsupported the fade
-starts at the paragraph's left edge and clips the thumbnail's bottom edge —
-cosmetic, and the clamp and the two columns still work.
+**`:has()` is the one modern feature used**, to indent the text only when a
+logo is actually there. Where it is unsupported, an image-less excerpt keeps
+the full width and an excerpt with a logo has its first lines overlap the logo
+— so the degradation is real but limited to engines older than 2023. The clamp
+itself does not depend on it.
 
 ## What is left to the builder
 

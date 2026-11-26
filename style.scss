@@ -183,6 +183,8 @@ h4 {
 }
 
 article.post {
+  // Lights the spotlight behind a listing thumbnail — the blog's own accent.
+  --thumb-glow: rgba(23, 254, 51, 0.2);
   background-color: #171e27;
   padding: 24px 28px;
   border-radius: 8px;
@@ -200,6 +202,8 @@ article.post {
 }
 
 article.memory {
+  // Lights the spotlight behind a listing thumbnail — light lime, as its border.
+  --thumb-glow: rgba(126, 231, 135, 0.26);
   background-color: #172427;
   padding: 24px 28px;
   border-radius: 8px;
@@ -217,6 +221,8 @@ article.memory {
 }
 
 article.culture {
+  // Lights the spotlight behind a listing thumbnail — teal, as its border.
+  --thumb-glow: rgba(79, 192, 141, 0.26);
   background-color: #0d2c40;
   padding: 24px 28px;
   border-radius: 8px;
@@ -234,6 +240,8 @@ article.culture {
 }
 
 article.defense {
+  // Lights the spotlight behind a listing thumbnail — blue, lifted from its border.
+  --thumb-glow: rgba(121, 192, 255, 0.26);
   background-color: #001b4c;
   padding: 24px 28px;
   border-radius: 8px;
@@ -251,6 +259,8 @@ article.defense {
 }
 
 article.attack {
+  // Lights the spotlight behind a listing thumbnail — red, lifted from its border.
+  --thumb-glow: rgba(255, 123, 114, 0.26);
   background-color: #381011;
   padding: 24px 28px;
   border-radius: 8px;
@@ -316,14 +326,15 @@ article.page {
     // each of those would become its own column and tear the sentence apart.
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    // The line-height is restated so the arithmetic below is local: the site's
-    // global `p { line-height: 1.7 }` would otherwise silently cut through the
-    // third line. 3 × 1.7 = 5.1em is the hard limit for engines without
-    // line-clamp; where line-clamp works it also adds the ellipsis, which only
-    // shows up when something really was cut.
+    -webkit-line-clamp: 4;
+    // Four lines, which is also what the 120px logo beside them needs. The
+    // line-height is restated so the arithmetic is local: the site's global
+    // `p { line-height: 1.7 }` would otherwise silently cut through a line.
+    // 4 × 1.7 = 6.8em is the hard limit for engines without line-clamp; where
+    // line-clamp works it also adds the ellipsis, which only shows up when
+    // something really was cut.
     line-height: 1.7;
-    max-height: 5.1em;
+    max-height: 6.8em;
     overflow: hidden;
 
     // The logo leaves the flow and the text is simply indented past it, so
@@ -333,37 +344,48 @@ article.page {
       left: 0;
       top: 0;
       float: none !important;
-      width: 76px;
-      height: 76px;
+      width: 120px;
+      height: 120px;
       // Letterbox rather than crop: the logos run from 80 to 200px tall and
       // are rarely square.
       object-fit: contain;
-      background: rgba(0, 0, 0, 0.25);
+      // A spotlight from above in the area's own colour, darkened towards the
+      // edges. 79 of the 103 excerpt logos are PNGs with an alpha channel and
+      // 31 are not square, so this shows through the artwork and in the
+      // letterbox bars instead of hiding behind it.
+      background-color: #06080b;
+      background-image: radial-gradient(circle at 50% 42%,
+          var(--thumb-glow, rgba(126, 231, 135, 0.26)),
+          rgba(0, 0, 0, 0.1) 60%,
+          rgba(0, 0, 0, 0.55) 100%);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 6px;
-      padding: 5px;
+      border-radius: 8px;
+      padding: 6px;
       margin: 0;
     }
 
     &:has(> img[align="left"]:first-child) {
-      padding-left: 92px; // 76px thumbnail + a 16px gap
-      min-height: 76px; // never shorter than its own logo
+      padding-left: 136px; // 120px thumbnail + a 16px gap
+      // Never taller than the clamped text block above (4 × 1.7em = 6.8em),
+      // or `overflow: hidden` would clip lower than line-clamp cuts and the
+      // fifth line would peek out under the ellipsis.
+      min-height: 120px;
     }
 
     // On a phone the text column is roughly half as wide, so three lines carry
-    // about a dozen words. Five lines and a smaller thumbnail.
+    // about a dozen words. Five lines, and a thumbnail that leaves room for them.
     @include mobile {
       -webkit-line-clamp: 5;
       max-height: 8.5em;
 
       > img[align="left"]:first-child {
-        width: 64px;
-        height: 64px;
+        width: 96px;
+        height: 96px;
       }
 
       &:has(> img[align="left"]:first-child) {
-        padding-left: 80px; // 64px + the 16px gap
-        min-height: 64px;
+        padding-left: 112px; // 96px + the 16px gap
+        min-height: 96px;
       }
     }
   }
