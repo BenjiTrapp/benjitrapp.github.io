@@ -856,6 +856,13 @@ tbody tr:nth-child(even) {
       display: none;
     }
   }
+
+  // A fixed bar would otherwise be stamped across the top of the first printed
+  // page. The smartphone header escapes this because its rules are scoped to
+  // `@media screen`; this element's are not.
+  @media print {
+    display: none;
+  }
 }
 
 // ==========================================================================
