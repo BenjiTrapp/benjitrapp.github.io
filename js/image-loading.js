@@ -43,11 +43,25 @@
     function done() {
       span.classList.add('is-loaded');
       img.removeEventListener('load', done);
-      img.removeEventListener('error', done);
+      img.removeEventListener('error', failed);
+    }
+
+    // The listings are served the thumbnail from images/thumbs/, written by
+    // ./thumbs.sh. An entry added without running it has no thumbnail, and a
+    // missing one must not leave a hole in the card: fall back to the original
+    // the template kept in data-full. Only ever once, so a genuinely broken
+    // image still settles instead of looping.
+    function failed() {
+      var full = img.getAttribute('data-full');
+      if (full && !img.hasAttribute('data-fell-back')) {
+        img.setAttribute('data-fell-back', '');
+        img.src = full;
+        return;
+      }
+      done();
     }
 
     img.addEventListener('load', done);
-    // A broken image must not leave a shimmer running forever.
-    img.addEventListener('error', done);
+    img.addEventListener('error', failed);
   }
 }());
