@@ -61,6 +61,8 @@ pre.highlight {
 .code-block {
   --accent: var(--code-accent, #36f9f6);
   clear: both;
+  // Room for the fixed compact header when collapsing scrolls back to the block.
+  scroll-margin-top: 72px;
   margin: 24px 0;
   border: 1px solid $code-border;
   border-radius: 8px;
@@ -91,6 +93,10 @@ pre.highlight {
   &.is-wrapped .code-block__lc {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+
+  &.is-expanded pre.highlight {
+    max-height: none;
   }
 }
 
@@ -152,6 +158,7 @@ pre.highlight {
 }
 
 .copy-code-button,
+.code-block__expand,
 .code-block__wrap {
   display: inline-flex;
   align-items: center;
@@ -173,6 +180,10 @@ pre.highlight {
   &:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
+  }
+
+  &[hidden] {
+    display: none;
   }
 
   svg {
