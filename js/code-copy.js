@@ -38,18 +38,37 @@
     }
 
     button.addEventListener('click', function () {
-      if (!navigator.clipboard) {
+      var ok = function () { settle('check', 'Copied!', 'copied'); };
+      var fail = function (err) {
+        if (fallbackCopy(text)) return ok();
+        if (err) console.error('Failed to copy code: ', err);
         settle('error', 'Error', 'failed');
-        return;
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(ok, fail);
+      } else {
+        fail();
       }
-      navigator.clipboard.writeText(text).then(function () {
-        settle('check', 'Copied!', 'copied');
-      }, function (err) {
-        console.error('Failed to copy code: ', err);
-        settle('error', 'Error', 'failed');
-      });
     });
     return button;
+  }
+
+  function fallbackCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '-1000px';
+    document.body.appendChild(area);
+    area.select();
+    var done = false;
+    try {
+      done = document.execCommand('copy');
+    } catch (e) {
+      done = false;
+    }
+    document.body.removeChild(area);
+    return done;
   }
 
   function wrapButton(block) {

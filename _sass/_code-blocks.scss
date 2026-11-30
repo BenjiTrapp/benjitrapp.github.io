@@ -1,0 +1,242 @@
+// ==========================================================================
+// Code blocks: Rouge's output, rebuilt by js/code-copy.js into
+//   .code-block > .code-block__bar + div.highlight > pre > code
+// where <code> is a two-column grid of line-number and line cells. One grid
+// serves both modes: scrolling keeps each line on one row, `.is-wrapped`
+// only lets the line cells wrap, so the numbers stay on their logical line.
+// ==========================================================================
+$code-font: 'Consolas', 'Monaco', 'Courier New', monospace;
+$code-bg: #1a1426;
+$code-bar: #241b2f;
+$code-gutter: #150f20;
+$code-border: #2a2139;
+$code-rule: #332a45;
+$code-text: #e0d3f5;
+$code-dim: #495495;
+$code-label: #b893ce;
+
+// Button accent per category; anything else falls back to Synthwave cyan.
+article.post    { --code-accent: #17fe33; }
+article.attack  { --code-accent: #ff7b72; }
+article.defense { --code-accent: #79c0ff; }
+article.culture { --code-accent: #4fc08d; }
+article.memory  { --code-accent: #7ee787; }
+
+// Without the script a block is still one readable box.
+div.highlight {
+  margin: 24px 0;
+  border: 1px solid $code-border;
+  border-radius: 8px;
+  background: $code-bg;
+  overflow: hidden;
+}
+
+pre.highlight {
+  margin: 0;
+  max-height: 500px;
+  overflow: auto;
+  background: transparent;
+  color: $code-text;
+  font-family: $code-font;
+  font-size: 13.5px;
+  line-height: 1.6;
+  scrollbar-width: thin;
+  scrollbar-color: $code-dim $code-bg;
+
+  &:not([data-enhanced]) {
+    padding: 12px 16px;
+  }
+
+  > code {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+}
+
+.code-block {
+  --accent: var(--code-accent, #36f9f6);
+  margin: 24px 0;
+  border: 1px solid $code-border;
+  border-radius: 8px;
+  background: $code-bg;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+
+  > div.highlight {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  pre.highlight > code {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  &.is-wrapped pre.highlight > code {
+    grid-template-columns: auto minmax(0, 1fr);
+    width: auto;
+  }
+
+  &.is-wrapped .code-block__lc {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+.code-block__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px 5px 14px;
+  background: $code-bar;
+  border-bottom: 1px solid $code-border;
+}
+
+.code-block__lang {
+  margin-right: auto;
+  font: 600 11px/1 $code-font;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $code-label;
+
+  .is-plain & {
+    color: $code-dim;
+  }
+}
+
+.code-block__ln {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding: 0 12px 0 14px;
+  background: $code-gutter;
+  border-right: 1px solid $code-rule;
+  color: $code-dim;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.code-block__lc {
+  padding: 0 16px;
+  white-space: pre;
+}
+
+// Breathing room above the first and below the last row, gutter included.
+.code-block__ln:first-child,
+.code-block__ln:first-child + .code-block__lc {
+  padding-top: 12px;
+}
+
+.code-block__ln:nth-last-child(2),
+.code-block__lc:last-child {
+  padding-bottom: 12px;
+}
+
+.copy-code-button,
+.code-block__wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  font: 600 12px/1 $code-font;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    border-color: var(--accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+  }
+}
+
+.code-block__wrap {
+  padding: 5px 8px;
+  color: $code-label;
+  border-color: rgba(184, 147, 206, 0.3);
+  background: rgba(184, 147, 206, 0.08);
+
+  &[aria-pressed="true"] {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+}
+
+.copy-code-button {
+  &.copied {
+    color: #72f1b8;
+    border-color: #72f1b8;
+    background: rgba(114, 241, 184, 0.15);
+  }
+
+  &.failed {
+    color: #fe4450;
+    border-color: #fe4450;
+    background: rgba(254, 68, 80, 0.15);
+  }
+}
+
+@media screen and (max-width: 760px) {
+  pre.highlight {
+    font-size: 12.5px;
+  }
+
+  .code-block__ln {
+    padding: 0 8px 0 10px;
+  }
+
+  .code-block__lc {
+    padding: 0 12px;
+  }
+}
+
+// Synthwave '84 tokens for Rouge's classes.
+.highlight {
+  .c, .c1, .cm, .ch, .cs, .cpf { color: $code-dim; font-style: italic; }
+  .cp { color: #ff7edb; }
+
+  .k, .kd, .kn, .kp, .kr, .kv, .ow { color: #ae81ff; }
+  .kc { color: #f97e72; }
+  .kt { color: #fede5d; }
+
+  .s, .s1, .s2, .sa, .sb, .sc, .sd, .dl, .sh, .ss, .sx { color: #36f9f6; }
+  .se, .si, .sr { color: #fede5d; }
+
+  .m, .mb, .mf, .mh, .mi, .mo, .mx, .il { color: #f97e72; }
+
+  .n, .nn, .nx, .py, .w { color: $code-text; }
+  .nf, .fm, .nc, .nd, .ne { color: #ff7edb; }
+  .nb, .bp { color: #ae81ff; }
+  .nv, .vc, .vg, .vi, .vm, .nl, .ni { color: #fede5d; }
+  .na, .nt, .no { color: #f97e72; }
+
+  .o, .p { color: $code-label; }
+
+  .gd, .gr, .gt, .err { color: #fe4450; }
+  .gi { color: #72f1b8; }
+  .gh, .gu { color: #36f9f6; font-weight: bold; }
+  .gp { color: #ff7edb; }
+  .go { color: $code-label; }
+  .ge { font-style: italic; }
+  .gs { font-weight: bold; }
+}
