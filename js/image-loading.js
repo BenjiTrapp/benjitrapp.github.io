@@ -16,6 +16,37 @@
     return l + ' > article > .entry > p:first-of-type > img[align="left"]:first-child';
   }).join(', ');
 
+  // The listings are served the thumbnail from images/thumbs/, written by
+  // ./thumbs.sh. An entry added without running it has no thumbnail, and a
+  // missing one must not leave a hole in the card: fall back to the original
+  // the template kept in data-full. That covers every excerpt image, centred
+  // banners included, not only the framed logos. A 404 can arrive before this
+  // script runs, so an image that has already failed is switched right away.
+  // Only ever once, so a genuinely broken image still settles.
+  var thumbs = document.querySelectorAll(LISTINGS.map(function (l) {
+    return l + ' img[data-full]';
+  }).join(', '));
+  for (var t = 0; t < thumbs.length; t++) {
+    watchFallback(thumbs[t]);
+  }
+
+  function fallBack(img) {
+    if (img.hasAttribute('data-fell-back')) return false;
+    img.setAttribute('data-fell-back', '');
+    img.src = img.getAttribute('data-full');
+    return true;
+  }
+
+  function watchFallback(img) {
+    if (img.complete && !img.naturalWidth) {
+      fallBack(img);
+      return;
+    }
+    img.addEventListener('error', function onError() {
+      if (!fallBack(img)) img.removeEventListener('error', onError);
+    });
+  }
+
   var images = document.querySelectorAll(selector);
   if (!images.length) return;
 
@@ -46,19 +77,10 @@
       img.removeEventListener('error', failed);
     }
 
-    // The listings are served the thumbnail from images/thumbs/, written by
-    // ./thumbs.sh. An entry added without running it has no thumbnail, and a
-    // missing one must not leave a hole in the card: fall back to the original
-    // the template kept in data-full. Only ever once, so a genuinely broken
-    // image still settles instead of looping.
+    // The fallback above runs first and sets a new src, which makes the image
+    // incomplete again; a failure that leaves it complete is final.
     function failed() {
-      var full = img.getAttribute('data-full');
-      if (full && !img.hasAttribute('data-fell-back')) {
-        img.setAttribute('data-fell-back', '');
-        img.src = full;
-        return;
-      }
-      done();
+      if (img.complete) done();
     }
 
     img.addEventListener('load', done);

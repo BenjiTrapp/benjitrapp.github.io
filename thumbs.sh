@@ -40,11 +40,14 @@ done
 
 mkdir -p "$OUT"
 
-# Every image an entry uses as its leading excerpt logo. That is the one the
-# listings display, and the only one a thumbnail is needed for.
-sources=$(grep -ho '<img[^>]*align="left"[^>]*>' \
-            _posts/*.md _attacks/*.md _defenses/*.md _cultures/*.md _memories/*.md \
-          | grep -o 'src="/images/[^"]*"' \
+# The image the listings display: the first /images/ image of each entry's
+# body. That is the same one _includes/excerpt.html rewrites to the thumbnail —
+# a left-floated logo or a centred banner alike. Collecting only the floated
+# ones left the banners pointing at thumbnails that did not exist.
+sources=$(for entry in _posts/*.md _attacks/*.md _defenses/*.md _cultures/*.md _memories/*.md; do
+            awk 'n >= 2; /^---/ { n++ }' "$entry" \
+              | grep -m1 -o 'src="/images/[^"]*"' || true
+          done \
           | sed 's/^src="\///; s/"$//' \
           | sort -u)
 
