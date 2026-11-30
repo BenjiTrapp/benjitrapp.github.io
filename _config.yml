@@ -40,7 +40,7 @@ disqus:
 
 # GoatCounter site code (the part before .goatcounter.com) for cookieless page
 # view stats. Leave empty to load no tracking at all.
-goatcounter:
+goatcounter: derbenji
 
 # Your website URL (e.g. http://barryclark.github.io or http://www.barryclark.co)
 # Used for Sitemap.xml and your RSS feed
