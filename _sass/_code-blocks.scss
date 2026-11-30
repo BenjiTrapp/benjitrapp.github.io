@@ -23,7 +23,11 @@ article.culture { --code-accent: #4fc08d; }
 article.memory  { --code-accent: #7ee787; }
 
 // Without the script a block is still one readable box.
+// `clear` keeps a block from sitting beside an entry's `<img align="left">`:
+// a box with `overflow: hidden` can't wrap around a float, so the browser
+// would narrow it along its full height.
 div.highlight {
+  clear: both;
   margin: 24px 0;
   border: 1px solid $code-border;
   border-radius: 8px;
@@ -56,6 +60,7 @@ pre.highlight {
 
 .code-block {
   --accent: var(--code-accent, #36f9f6);
+  clear: both;
   margin: 24px 0;
   border: 1px solid $code-border;
   border-radius: 8px;
