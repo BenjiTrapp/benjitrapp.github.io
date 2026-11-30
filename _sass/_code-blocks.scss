@@ -75,6 +75,7 @@ pre.highlight {
     grid-template-columns: auto 1fr;
     width: max-content;
     min-width: 100%;
+    counter-reset: code-line;
   }
 
   &.is-wrapped pre.highlight > code {
@@ -119,7 +120,14 @@ pre.highlight {
   color: $code-dim;
   text-align: right;
   font-variant-numeric: tabular-nums;
+  -webkit-user-select: none;
   user-select: none;
+  counter-increment: code-line;
+
+  // Generated content never lands in a selection, in any browser.
+  &::before {
+    content: counter(code-line);
+  }
 }
 
 .code-block__lc {

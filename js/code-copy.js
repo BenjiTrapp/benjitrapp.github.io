@@ -90,7 +90,7 @@
     var lines = window.CodeLines.splitLines(code.innerHTML);
     var html = '';
     for (var i = 0; i < lines.length; i++) {
-      html += '<span class="code-block__ln" aria-hidden="true">' + (i + 1) + '</span>' +
+      html += '<span class="code-block__ln" aria-hidden="true"></span>' +
               '<span class="code-block__lc">' + (lines[i] || ' ') + '</span>';
     }
     code.innerHTML = html;
