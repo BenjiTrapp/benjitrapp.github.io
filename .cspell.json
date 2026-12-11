@@ -1777,6 +1777,16 @@
                   "verifing",
                   "VIPERTUNNEL",
                   "Ybpk",
-                  "yogiiy"
+                  "yogiiy",
+                  "gsocket",
+                  "GSRN",
+                  "libcrypto",
+                  "HISTFILE",
+                  "rcfile",
+                  "setcap",
+                  "AESGCM",
+                  "Kpsk",
+                  "redirector",
+                  "werkzeug"
               ]
 }
