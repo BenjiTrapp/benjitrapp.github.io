@@ -4,6 +4,7 @@
 # Installiert Dependencies und startet den lokalen Development Server
 
 set -e
+cd "$(dirname "$0")"
 
 echo "🚀 Jekyll Development Environment Setup"
 echo "========================================"
@@ -26,6 +27,8 @@ else
     exit 1
 fi
 
+export PATH="$(ruby -e 'print Gem.user_dir')/bin:$PATH"
+
 # Prüfe ob Bundler installiert ist
 echo -n "Checking Bundler installation... "
 if command -v bundle &> /dev/null; then
@@ -33,7 +36,7 @@ if command -v bundle &> /dev/null; then
     echo -e "${GREEN}✓${NC} Bundler ${BUNDLER_VERSION} found"
 else
     echo -e "${YELLOW}!${NC} Bundler not found. Installing..."
-    gem install bundler
+    gem install --user-install --no-document bundler
     echo -e "${GREEN}✓${NC} Bundler installed"
 fi
 
@@ -50,18 +53,17 @@ fi
 echo ""
 echo "📦 Installing Jekyll dependencies..."
 echo "-----------------------------------"
-bundle install
+export BUNDLE_PATH="${BUNDLE_PATH:-.bundle/gems}"
+if [[ ! -f Gemfile.lock ]] || [[ Gemfile -nt Gemfile.lock ]]; then
+    bundle install
+else
+    bundle check >/dev/null 2>&1 || bundle install
+fi
 
 # Prüfe Jekyll Installation
 echo ""
 echo -n "Verifying Jekyll installation... "
-if bundle exec jekyll -v &> /dev/null; then
-    JEKYLL_VERSION=$(bundle exec jekyll -v | cut -d ' ' -f2)
-    echo -e "${GREEN}✓${NC} Jekyll ${JEKYLL_VERSION} ready"
-else
-    echo -e "${RED}✗${NC} Jekyll installation failed!"
-    exit 1
-fi
+bundle exec jekyll -v
 
 # Starte Development Server
 echo ""
@@ -75,4 +77,4 @@ echo -e "${YELLOW}Press Ctrl+C to stop the server${NC}"
 echo ""
 
 # Starte Server mit live reload
-bundle exec jekyll serve --livereload --host=0.0.0.0
+bundle exec jekyll serve --livereload --host=127.0.0.1
