@@ -1,145 +1,188 @@
 ---
-layout: page
+layout: default
 title: /whoami
 permalink: /about/
+excerpt: "I’m Benji. I investigate incidents, build security tools and write about what defenders can see."
+linkedin: https://www.linkedin.com/in/benjamin-yves-trapp/
+projects:
+  - title: Transportable Detonation Chamber
+    topic: Malware analysis
+    image: chamber
+    description: I ran one sample in a disposable Windows VM. Here’s what fifteen different views told me about it.
+    post: /transportable-detonation-chamber-lab/
+    repo: transportable-detonation-chamber
+  - title: Raccoon’s Den
+    topic: Red teaming
+    image: den
+    description: Two operators on the same exercise see different network maps. How can both be right?
+    post: /raccoons-den/
+    repo: RaccoonsDen
+  - title: AWS CloudTrail
+    topic: Threat hunting
+    image: cloudtrail
+    description: When I investigate an AWS account, these are the events and queries I start with.
+    post: /aws-threat-hunting/
+    repo: aws-threat-hunting
+talks:
+  - venue: OWASP Cologne
+    year: 2025
+    title: Ghosts in the Pipelines
+    link: Slides
+    url: /assets/OWASP_Stammtisch_42_Meet_the_Raccoons%20_Ghosts_in_the_pipelines.pdf
+  - venue: Navigate
+    year: 2025
+    title: Security-Kompetenz im Team etablieren
+    link: Video
+    url: https://www.youtube.com/watch?v=k3h_UIYr-fg&t=842s
+  - venue: heise devSec()
+    year: 2024
+    title: Die Macht zur Veränderung
+    link: Slides
+    url: /assets/HeiseDevSec2024.pdf
+  - venue: Open Security Summit
+    year: 2024
+    title: A Call for Metrics
+    link: Session
+    url: https://open-security-summit.org/sessions/2024/mini-summits/jan/devsecops/call-for-metrics/
+  - venue: AXA
+    year: 2023
+    title: AXA Doomsday Session
+    link: Slides
+    url: https://github.com/BenjiTrapp/aws-threat-hunting/blob/main/DEATHonAWS.pptx
+certifications:
+  - name: GRTP
+    issuer: GIAC
+    image: grtp.png
+    url: https://www.credly.com/go/z5hD6s052K3vyTnQ2AdrRg
+  - name: OSCP
+    issuer: OffSec
+    image: oscp.png
+    url: /images/oscp.png
+  - name: Full Advanced
+    issuer: ISTQB
+    image: ctal-full.png
+    url: /images/ctal-full.png
+  - name: Security Champion
+    issuer: Fraunhofer
+    image: fraunhofer_sec_champion.png
+    url: /images/SecChampion_Fraunhofer.jpg
+  - name: Red Teaming
+    issuer: TryHackMe
+    image: thm_redteaming.svg
+    url: https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-EUHVAALVLK.pdf
+  - name: DevSecOps
+    issuer: TryHackMe
+    image: devsecops.svg
+    url: https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-DFQYZ659AE.pdf
+  - name: Analyst
+    issuer: Exeon
+    image: exeon_analyst.png
+    url: /images/exeon_analyst.pdf
+  - name: Deployment Engineer
+    issuer: Exeon
+    image: exeon_deployment.png
+    url: /images/exeon_deployment.pdf
 ---
 
-Hi 👋, I'm Benji - Welcome to my digital Pensieve. 
-
-I am a **Daywalker in Cybersecurity**—a wanderer between worlds who refuses to look at security through a single lens. Having spent years pulling the strings in the shadows of offensive engineering (dissecting EDRs, exploring all kind of flaws, and orchestrating post-exploitation frameworks), I have brought that mind-meld into the light of defensive architecture.
-
-I don’t just deploy security tools; I stress-test systems with an offensive mindset to build true, structural resilience. 
-
-### 🌌 My Philosophy: The Purple Mindset
-
-Security is an interconnected ecosystem, not a checklist. My work lives at the intersection of three domains:
-
-* **Offense-Informed Engineering:** Using the real-world tradecraft of an attacker to design proactive defenses, mature Threat Modeling, and actionable Cyber Threat Intelligence (CTI).
-* **DevSecOps & Automation:** Security must move at the speed of code. I focus on embedding Compliance as Code, building reliable AppSec pipelines, and automating Vulnerability Management without breaking agile velocity.
-* **Agility with Common Sense:** Processes exist to serve the mission, not the other way around. I value lean execution and practical, bulletproof results over bureaucratic overhead.
-
-### 🧪 Current Lab Research
-When I am not writing, you will find me diving into the inner workings of Kubernetes security, developing custom binaries in Go and Python, or refining Malware Development techniques to stay ahead of the curve.
-
-### ⚓ About this Blog
-**Benji's Denkarium** is my personal knowledge-base made public. It is a space for deep technical dives, purple teaming methodologies, and architectural reflections. No marketing fluff for vendors, no surface-level summaries—just raw engineering and chaotic-good curiosity.
-
-#### 💬 How to Reach Me?
-
-[![LinkedIn](https://img.shields.io/badge/-LINKEDIN-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/benjamin-yves-trapp/)
-[![Website](https://img.shields.io/badge/-WEBSITE-0077B5?style=for-the-badge&logo=jekyll&logoColor=white)](https://benjitrapp.github.io)
-
-
-#### 🤖 Tech Stack
-
-<!-- https://github.com/Ileriayo/markdown-badges -->
-<img src="https://img.shields.io/badge/AWS%20-%23FF9900.svg?&style=for-the-badge&logo=amazon-aws&logoColor=white"/>&nbsp;
-<img src="https://img.shields.io/badge/azure-%230072C6.svg?style=for-the-badge&logo=microsoftazure&logoColor=white"/>&nbsp;
-<img src="https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white"/>&nbsp;
-<img src="https://img.shields.io/badge/docker%20-%230db7ed.svg?&style=for-the-badge&logo=docker&logoColor=white"/>&nbsp;
-<img src="https://img.shields.io/badge/kubernetes%20-%23326ce5.svg?&style=for-the-badge&logo=kubernetes&logoColor=white"/>&nbsp;
-<img src="https://img.shields.io/badge/terraform-%235835CC.svg?style=for-the-badge&logo=terraform&logoColor=white"/>&nbsp;
-<img src="https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54"/>&nbsp;
-<img src="https://img.shields.io/badge/go-%2300ADD8.svg?style=for-the-badge&logo=go&logoColor=white"/>&nbsp;
-<img src="https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=java&logoColor=white"/>&nbsp;
-<img src="https://img.shields.io/badge/r-%23276DC3.svg?style=for-the-badge&logo=r&logoColor=white"/>&nbsp;
-<img src="https://img.shields.io/badge/shell_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white"/>&nbsp;
-<img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black"/>&nbsp;
-<img src="https://img.shields.io/badge/Kali-268BEE?style=for-the-badge&logo=kalilinux&logoColor"/>&nbsp;
-<img src="https://img.shields.io/badge/Kali-268BEE?style=for-the-badge&logo=parrotsecurity&logoColor"/>&nbsp;
-<img src="https://img.shields.io/badge/Red%20Hat-EE0000?style=for-the-badge&logo=redhat&logoColor=white"/>&nbsp;
-<img src="https://img.shields.io/badge/jenkins-%232C5263.svg?style=for-the-badge&logo=jenkins&logoColor=white"/>&nbsp;
-<img src="https://img.shields.io/badge/chatGPT-74aa9c?style=for-the-badge&logo=openai&logoColor=white"/>&nbsp;
-<img src="https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=Prometheus&logoColor=white"/>&nbsp;
-<img src="https://img.shields.io/badge/splunk-%23000000.svg?style=for-the-badge&logo=splunk&logoColor=white"/>&nbsp;
-<img src="https://img.shields.io/badge/-ElasticSearch-005571?style=for-the-badge&logo=elasticsearch"/>&nbsp;
-
-#### 🏆 My Trophies
-
-##### Public Talks
-
-<div class="talks-timeline">
-  <div class="timeline-year">
-    <span class="year-badge">2025</span>
-    <div class="timeline-events">
-      <div class="timeline-event">
-        <span class="event-icon">🎤</span>
-        <div class="event-content">
-          <a href="https://owasp.org/www-chapter-cologne/">46. Cologne OWASP Stammtisch am 22.05.2025</a>
-          <span class="event-links">→ <a href="https://owasp.org/www-chapter-cologne/slides/OWASP_Stammtisch_42_Meet_the_Raccoons%20_Ghosts_in_the_pipelines.pdf">Slides</a></span>
-        </div>
-      </div>
-      <div class="timeline-event">
-        <span class="event-icon">🎤</span>
-        <div class="event-content">
-          <a href="https://www.youtube.com/watch?v=k3h_UIYr-fg&t=842s">Navigate 2025 - Die Macht zur Veränderung: Security-Kompetenz im Team etablieren</a>
-        </div>
+<div class="benji-about" lang="en">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/about/about.css">
+  <div class="hero">
+    <img class="art" src="{{ site.baseurl }}/assets/about/valley.webp" width="1536" height="707" fetchpriority="high" alt="A raccoon overlooking a moonlit mountain valley">
+    <div class="wrap intro">
+      <small>Benji Trapp &nbsp; / &nbsp; Cyber Defense</small>
+      <h1>From red team<br><em>to blue team.</em></h1>
+      <p>Hi, I’m Benji. I used to run red team exercises. Now I investigate incidents and build tools to find out what our defenses actually catch.</p>
+      <div class="social">
+        <a href="{{ site.baseurl }}/">Read the blog &nbsp;→</a>
+        <a href="https://github.com/BenjiTrapp">GitHub ↗</a>
+        <a href="{{ page.linkedin }}">LinkedIn ↗</a>
       </div>
     </div>
   </div>
-
-  <div class="timeline-year">
-    <span class="year-badge">2024</span>
-    <div class="timeline-events">
-      <div class="timeline-event">
-        <span class="event-icon">🎤</span>
-        <div class="event-content">
-          <a href="https://heise-devsec.de/veranstaltung-22370-21-die-macht-zur-veraenderung-security-kompetenz-im-team-etablieren.html">// heise devSec() - Die Macht zur Veränderung, Security Kompetenz im Team etablieren</a>
-          <span class="event-links">→ <a href="/assets/HeiseDevSec2024.pdf">Slides</a></span>
-        </div>
+  <div class="wrap">
+    <section class="lab">
+      <div class="head">
+        <h2>From the lab</h2>
+        <a href="{{ site.baseurl }}/">All posts →</a>
       </div>
-      <div class="timeline-event">
-        <span class="event-icon">🎤</span>
-        <div class="event-content">
-          <a href="https://open-security-summit.org/sessions/2024/mini-summits/jan/devsecops/call-for-metrics/">Open Security Summit - A Call For Metrics</a>
-        </div>
+      <div class="cards">
+        {% for project in page.projects %}
+        <article class="card {{ project.image }}">
+          <img class="cover" src="{{ site.baseurl }}/assets/about/{{ project.image }}.webp" width="506" height="278" alt="">
+          <div class="txt">
+            <small>{{ project.topic | escape }}</small>
+            <h3>{{ project.title | escape }}</h3>
+            <p>{{ project.description | escape }}</p>
+            <div class="links">
+              <a class="read" href="{{ project.post | relative_url }}" aria-label="Read {{ project.title | escape }}">Read article →</a>
+              <a href="https://github.com/BenjiTrapp/{{ project.repo }}" aria-label="{{ project.title | escape }} on GitHub">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
       </div>
+    </section>
+    <div class="duo">
+      <section class="talks">
+        <h2>On stage</h2>
+        {% for talk in page.talks %}
+        <a class="event" href="{{ talk.url | escape }}">
+          <div>
+            <small>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <rect x="9" y="2" width="6" height="13" rx="3"/>
+                <path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/>
+              </svg>
+              {{ talk.venue | escape }} &nbsp;/&nbsp; {{ talk.year }}
+            </small>
+            <b>{{ talk.title | escape }}</b>
+          </div>
+          <span>{{ talk.link }} ↗</span>
+        </a>
+        {% endfor %}
+      </section>
+      <section class="certs">
+        <h2>Certifications</h2>
+        <div class="grid">
+          {% for cert in page.certifications %}
+          <a class="badge" href="{{ cert.url | escape }}">
+            <img src="{{ site.baseurl }}/images/{{ cert.image }}" alt="" loading="lazy" decoding="async">
+            <b>{{ cert.name | escape }}</b>
+            <span>{{ cert.issuer | escape }} ↗</span>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
     </div>
-  </div>
-
-  <div class="timeline-year">
-    <span class="year-badge">2023</span>
-    <div class="timeline-events">
-      <div class="timeline-event">
-        <span class="event-icon">🎤</span>
-        <div class="event-content">
-          <a href="https://github.com/BenjiTrapp/aws-threat-hunting/blob/main/DEATHonAWS.pptx">AXA Doomsday Session</a>
-          <span class="event-links">→ <a href="https://github.com/BenjiTrapp/aws-threat-hunting/blob/main/DEATHonAWS.pptx">Slides</a></span>
+    <div class="bottom">
+      <section class="stack">
+        <h2>Tech stack</h2>
+        <p><strong>Code</strong><span>Go · Rust · Python · Java · Shell</span></p>
+        <p><strong>Cloud</strong><span>AWS · Azure · Google Cloud</span></p>
+        <p><strong>Infrastructure</strong><span>Kubernetes · Docker · Terraform · Linux</span></p>
+        <p><strong>Telemetry</strong><span>Splunk · Elasticsearch · Prometheus</span></p>
+      </section>
+      <section class="extra">
+        <div>
+          <h2>Off the clock</h2>
+          <a href="https://tryhackme.com/api/v2/badges/public-profile?userPublicId=6338558">TryHackMe ↗</a>
+          <a href="https://www.hackthebox.com/profile/226686">Hack The Box ↗ <span>Retired</span></a>
+          <details>
+            <summary>Random joke</summary>
+            <p>Why did the raccoon check the logs? Someone had emptied the bin.</p>
+          </details>
         </div>
-      </div>
+        <img class="sleep" src="{{ site.baseurl }}/assets/about/books.webp" alt="" width="410" height="253" loading="lazy">
+      </section>
     </div>
+    <section class="contact">
+      <h2>Let’s talk.</h2>
+      <div>
+        <a href="{{ page.linkedin }}">Find me on LinkedIn ↗</a>
+        <a href="https://github.com/BenjiTrapp">GitHub ↗</a>
+        <a href="#top" aria-label="Back to top">↑</a>
+      </div>
+    </section>
   </div>
-</div> 
-
-##### Certificates
-<a href="https://www.credly.com/go/z5hD6s052K3vyTnQ2AdrRg">
-  <img height="150" src="/images/grtp.png" alt="GRTP Certificate"/>
-</a>&nbsp;
-<img height="150" src="/images/oscp.png" alt="OSCP Certificate"/>&nbsp;
-<img height="150" src="/images/ctal-full.png" alt="CTAL Certificate"/>&nbsp;
-<a href="/images/SecChampion_Fraunhofer.jpg">
-    <img height="150" src="/images/fraunhofer_sec_champion.png" alt="Fraunhofer Security Champion Certificate"/>
-</a>&nbsp;
-<a href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-EUHVAALVLK.pdf">
-    <img height="150" src="/images/thm_redteaming.svg" alt="TryHackMe Red Teaming Certificate"/>
-</a>&nbsp;
-<a href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-DFQYZ659AE.pdf">
-    <img height="150" src="/images/devsecops.svg" alt="TryHackMe DevSecOps Certificate"/>
-</a>&nbsp;
-<a href="/images/exeon_analyst.pdf">
-    <img height="150" src="/images/exeon_analyst.png" alt="Exeon Certified Analyst Certificate"/>
-</a>&nbsp;
-<a href="/images/exeon_deployment.pdf">
-    <img height="150" src="/images/exeon_deployment.png" alt="Exeon Certified Deployment Engineer Certificate"/>
-</a>
-
-#### Meet me on TryHackMe
-<iframe src="https://tryhackme.com/api/v2/badges/public-profile?userPublicId=6338558" width="450" height="180" style="border:none; overflow:hidden;" scrolling="no"></iframe>
-
-#### Meet me on HTB (retired)
-![nyctophobia](https://www.hackthebox.eu/badge/image/226686)
-
-
-#### 😆 Random Joke
-
-![Jokes Card](https://readme-jokes.vercel.app/api)
+  <script src="{{ site.baseurl }}/assets/about/jokes.js" defer></script>
+</div>
