@@ -1,5 +1,6 @@
 ---
 layout: default
+# cspell:words GIAC ISTQB Trapp
 title: /whoami
 permalink: /about/
 excerpt: "I’m Benji. I investigate incidents, build security tools and write about what defenders can see."
