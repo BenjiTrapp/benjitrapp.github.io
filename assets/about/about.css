@@ -1,680 +1,516 @@
-/* This sheet is loaded only by /about/. Keep the site's header and footer independent. */
-@font-face {
-  font-family: dm-sans;
-  src: url("./dm-sans-400regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: dm-sans;
-  src: url("./dm-sans-700bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: fraunces;
-  src: url("./fraunces-700bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: fraunces;
-  src: url("./fraunces-700bold_italic.woff2") format("woff2");
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-
-#main.container:has(> .benji-about) {
-  max-width: none;
-  padding-inline: 0;
-}
 .benji-about {
-  --paper: #0e0912;
-  --white: #fff9f1;
-  --violet: #dfaeff;
-  --soft: #cbc3d1;
-  --rule: #403449;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  background: var(--paper);
-  color: var(--white);
-  font:
-    17px/1.5 dm-sans,
-    Arial,
-    sans-serif;
+  font-size: 16px;
+  --mint: #7ee787;
+  --fg: #f0f6fc;
+  --line: #30363d;
+  --blue: #58a6ff;
 }
-.benji-about h1,
-.benji-about h2,
-.benji-about h3 {
-  color: inherit;
-  font-family: inherit;
+.benji-about :is(h1, h2, h3, p) {
+  margin: 0;
 }
-.benji-about p {
-  line-height: inherit;
-}
-.benji-about a {
-  color: inherit;
-  text-decoration: none;
+.benji-about h2 {
+  color: var(--mint);
+  font-size: 26px;
 }
 .benji-about a:hover,
 .benji-about summary:hover {
-  color: white;
+  color: #92caff;
   text-decoration: underline;
-  text-underline-offset: 5px;
+  text-underline-offset: 4px;
 }
-.benji-about a:focus-visible,
-.benji-about summary:focus-visible {
-  outline: 2px solid #b5fd9b;
-  outline-offset: 4px;
-}
-.benji-about h1,
-.benji-about h2,
-.benji-about h3,
-.benji-about p {
-  margin: 0;
-}
-.benji-about h1,
-.benji-about h2 {
-  font-family: fraunces, Georgia, serif;
-  letter-spacing: -0.043em;
-  font-weight: 700;
-  line-height: 1.04;
-}
-.benji-about h2 {
-  font-size: clamp(34px, 3.3vw, 48px);
-}
-.benji-about .wrap {
-  width: min(88%, 1216px);
-  margin: auto;
-}
-.benji-about .social,
-.benji-about .head,
-.benji-about .links,
-.benji-about .event,
-.benji-about .contact,
-.benji-about .contact div,
-.benji-about .extra {
-  display: flex;
-  align-items: center;
-}
-.benji-about .head,
-.benji-about .links,
-.benji-about .event,
-.benji-about .contact,
-.benji-about .extra {
-  justify-content: space-between;
-}
-.benji-about .sleep {
-  display: block;
-  background-repeat: no-repeat;
-  mix-blend-mode: lighten;
+.benji-about :focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
 }
 
 /* Introduction */
 .benji-about .hero {
-  isolation: isolate;
   position: relative;
-  max-width: 1640px;
-  margin: auto;
-  background: #0c0710;
+  isolation: isolate;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0b141e;
+  min-height: 354px;
+  display: flex;
+  align-items: center;
 }
 .benji-about .art {
   position: absolute;
-  inset: 0 0 0 auto;
-  width: 85%;
-  z-index: -1;
-  mask-image:
-    linear-gradient(90deg, transparent 0%, #0002 19%, black 45%),
-    linear-gradient(black 88%, transparent);
-  mask-composite: intersect;
+  inset: 0;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right top;
+  object-position: 70% top;
+  z-index: -1;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 5%,
+    #0001 32%,
+    #0003 42%,
+    #000 55%
+  );
 }
 .benji-about .intro {
-  min-height: min(38.3vw, 609px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 34px 0;
+  padding: 27px 28px;
+  width: 50%;
 }
-.benji-about small {
-  font: 600 14px/1.35 var(--mono);
-  letter-spacing: 0.105em;
-  text-transform: uppercase;
-  color: var(--violet);
+.benji-about .intro small {
+  display: block;
+  color: var(--mint);
+  font:
+    600 14px/1.3 Consolas,
+    monospace;
 }
-.benji-about h1 {
-  font-size: clamp(56px, 5.55vw, 86px);
-  margin: 22px 0 20px;
+.benji-about .intro small:after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  margin-left: 5px;
+  vertical-align: -2px;
+  background: #17fe33;
 }
-.benji-about em {
-  color: var(--violet);
+.benji-about .intro h1 {
+  color: var(--fg);
+  font-size: clamp(34px, 5.25vw, 43px);
+  margin: 16px 0 7px;
+  letter-spacing: -0.043em;
+  white-space: nowrap;
+  line-height: 1.13;
+}
+.benji-about .intro h1 span {
+  display: inline-block;
+  font-size: 0.81em;
+  vertical-align: 0.06em;
+  letter-spacing: normal;
+}
+.benji-about .intro h2 {
+  margin: 0 0 16px;
+  font-size: clamp(19px, 2.7vw, 22px);
+  line-height: 1.23;
+  letter-spacing: -0.025em;
 }
 .benji-about .intro p {
-  width: min(39vw, 490px);
-  font-size: clamp(17px, 1.48vw, 21px);
-  line-height: 1.46;
-  color: #efeaf3;
-  text-wrap: pretty;
+  line-height: 1.48;
 }
 .benji-about .social,
-.benji-about .contact div {
-  gap: 26px;
-}
-.benji-about .social,
-.benji-about .head a,
+.benji-about .head,
 .benji-about .links,
-.benji-about .event span,
-.benji-about .extra a,
-.benji-about summary,
-.benji-about .contact a {
-  color: var(--violet);
-  font-weight: 700;
-  font-size: 16px;
+.benji-about .event,
+.benji-about .contact,
+.benji-about .contact div {
+  display: flex;
+  align-items: center;
+  gap: 19px;
 }
 .benji-about .social {
-  margin-top: 28px;
+  margin-top: 19px;
+  flex-wrap: wrap;
 }
-.benji-about .social a:first-child {
-  color: #160e1b;
-  background: var(--violet);
-  border-radius: 7px;
-  padding: 11px 18px;
+.benji-about .social a,
+.benji-about .head > a,
+.benji-about .links,
+.benji-about .event span,
+.benji-about .contact a,
+.benji-about .extra a,
+.benji-about summary {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
 }
-.benji-about .social a:first-child:hover {
-  background: #efd7ff;
+.benji-about .read-more {
+  margin-top: 0;
+  font-size: 12px;
+  padding: 5px 11px;
+  line-height: 1.6;
+}
+.benji-about .read-more:hover {
+  color: #17fe33;
   text-decoration: none;
 }
+.benji-about .head,
+.benji-about .contact {
+  justify-content: space-between;
+}
+.benji-about .lab,
+.benji-about .talks,
+.benji-about .certs,
+.benji-about .bottom,
+.benji-about .contact {
+  margin-top: 39px;
+}
+.benji-about .head,
+.benji-about .talks h2,
+.benji-about .certs h2,
+.benji-about .bottom h2 {
+  margin-bottom: 16px;
+}
 
-/* Project cards */
-.benji-about .lab {
-  padding: 38px 0 47px;
-}
-.benji-about .head {
-  margin-bottom: 25px;
-  align-items: baseline;
-}
-.benji-about .cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
+/* Project cards reuse the blog’s post styles. */
 .benji-about .card {
-  background: #17111d;
-  border: 1px solid #483650;
-  border-radius: 13px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  position: relative;
   min-width: 0;
+  padding: 18px 20px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: 24px;
+  margin: 0 0 16px;
+  position: relative;
+  overflow: hidden;
 }
-.benji-about .card:hover {
-  border-color: var(--violet);
+.benji-about .thumbnail {
+  display: block;
 }
 .benji-about .cover {
-  display: block;
   width: 100%;
+  border-radius: 5px;
+  aspect-ratio: 1.62;
+  display: block;
   height: auto;
-  aspect-ratio: 2.05;
   object-fit: cover;
-  border-bottom: 1px solid var(--rule);
-}
-.benji-about .txt {
-  padding: 22px 23px 20px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-.benji-about .txt small {
-  font-size: 12px;
-}
-.benji-about .chamber small {
-  color: #ffb19b;
-}
-.benji-about .cloudtrail small {
-  color: #b4edaf;
 }
 .benji-about h3 {
-  font-size: clamp(22px, 1.88vw, 28px);
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-  margin: 9px 0 11px;
-  text-wrap: balance;
+  font-size: 21px;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--fg);
+  margin: 5px 0 6px;
+}
+.benji-about .txt small {
+  display: block;
+  font:
+    600 11px/1.3 Consolas,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.085em;
+  color: var(--mint);
+}
+.benji-about .chamber small {
+  color: #ff997e;
+}
+.benji-about .cloudtrail small {
+  color: #79c0ff;
 }
 .benji-about .txt p {
-  font-size: 16px;
-  line-height: 1.45;
-  color: var(--soft);
-  margin-bottom: 24px;
-  text-wrap: pretty;
-}
-.benji-about .links {
-  margin-top: auto;
+  line-height: 1.5;
   font-size: 15px;
 }
-.benji-about .read::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+.benji-about .links {
+  margin-top: 11px;
 }
-.benji-about .links a + a {
-  color: #dad1e2;
-  position: relative;
+.benji-about .links a {
+  font-size: 14px;
+}
+.benji-about .links .read {
+  color: var(--mint);
 }
 
-/* Talks, certifications and community */
-.benji-about .duo,
-.benji-about .bottom {
-  border-top: 1px solid var(--rule);
-  display: grid;
-  grid-template-columns: 42% 58%;
-  padding: 43px 0;
-}
-.benji-about .talks {
-  padding-right: 7%;
-}
-.benji-about .certs,
-.benji-about .extra {
-  border-left: 1px solid var(--rule);
-  padding-left: 6%;
-}
-.benji-about .duo h2,
-.benji-about .bottom h2 {
-  margin-bottom: 23px;
-}
+/* Talks and certificates */
 .benji-about .event {
-  padding: 15px 0;
-  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+  line-height: 1.3;
+  padding: 15px 2px;
 }
 .benji-about .event:first-of-type {
-  padding-top: 2px;
-}
-.benji-about .event + .event {
-  border-top: 1px solid var(--rule);
-}
-.benji-about .event:last-child {
-  padding-bottom: 0;
+  border-top: 1px solid var(--line);
 }
 .benji-about .event small {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 14px;
+  color: #a9b5c1;
 }
-.benji-about .event svg {
-  width: 17px;
-  height: 17px;
+.benji-about .event small svg {
+  width: 16px;
+  height: 16px;
+  color: var(--mint);
 }
 .benji-about .event b {
   display: block;
-  font-size: 18px;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  margin-top: 6px;
+  margin: 4px 0 0 24px;
+  font-size: 17px;
 }
-.benji-about .event span {
-  font-size: 14px;
-  white-space: nowrap;
-  align-self: flex-end;
+.benji-about a.event:hover,
+.benji-about a.badge:hover {
+  text-decoration: none;
+}
+.benji-about .event:hover b,
+.benji-about .badge:hover b {
+  color: #79c0ff;
 }
 .benji-about .grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px 10px;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 21px 10px 24px;
+  row-gap: 29px;
+  background: #161b22;
+  border: 1px solid var(--line);
+  border-radius: 8px;
 }
 .benji-about .badge {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 11px 1px;
-  overflow-wrap: anywhere;
+  line-height: 1.35;
 }
 .benji-about .badge img {
-  height: clamp(77px, 7vw, 101px);
-  width: 95%;
+  height: 88px;
+  width: 83%;
   object-fit: contain;
   display: block;
-  margin-bottom: 14px;
-  transition: transform 0.2s;
-}
-.benji-about .badge:hover img {
-  transform: translateY(-3px);
+  margin-bottom: 12px;
 }
 .benji-about .badge b {
   font-size: 15px;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
 }
 .benji-about .badge span {
   display: block;
   font-size: 13px;
-  color: var(--soft);
-  margin-top: 5px;
+  margin-top: 3px;
 }
+
+/* Tech stack and community */
 .benji-about .bottom {
-  grid-template-columns: 49% 51%;
+  display: grid;
+  grid-template-columns: 58% auto;
+  gap: 27px;
 }
 .benji-about .stack p {
   display: grid;
-  grid-template-columns: 130px 1fr;
-  font-size: 16px;
-  padding: 5px 16px 5px 0;
-  color: var(--soft);
+  grid-template-columns: 111px auto;
+  line-height: 1.55;
+  font-size: 15px;
+  padding: 4px 0;
 }
 .benji-about .stack strong {
-  color: var(--white);
+  color: #c9d1d9;
 }
 .benji-about .extra {
-  align-items: flex-start;
   position: relative;
 }
-.benji-about .extra div {
-  z-index: 1;
-}
 .benji-about .extra a,
-.benji-about summary {
+.benji-about .extra summary {
   display: block;
-  padding: 5px 0;
+  padding: 4px 0;
   cursor: pointer;
+  color: var(--blue);
 }
 .benji-about .extra span {
-  color: var(--soft);
-  font-size: 13px;
-  font-weight: 400;
-  margin-left: 6px;
+  color: #a7b2c0;
+  font-size: 12px;
+  display: block;
 }
-.benji-about summary {
+.benji-about .extra summary {
   list-style: none;
 }
-.benji-about summary:after {
-  content: "  +";
+.benji-about .extra summary:after {
+  content: " +";
 }
 .benji-about details[open] summary:after {
-  content: "  −";
+  content: " −";
 }
 .benji-about details p {
-  font-size: 15px;
-  color: var(--soft);
-  width: min(230px, 100%);
-  max-width: 55%;
+  font-size: 14px;
+  max-width: 53%;
 }
 .benji-about .sleep {
   position: absolute;
+  bottom: 15px;
   right: 0;
-  bottom: 0;
-  width: 52%;
+  width: 51%;
   height: auto;
   mix-blend-mode: lighten;
+  filter: grayscale(1);
+  pointer-events: none;
 }
 .benji-about .contact {
-  padding: 30px 0 40px;
-  border-top: 1px solid var(--rule);
-}
-.benji-about .contact h2 {
-  font-size: 36px;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--line);
 }
 .benji-about .contact a:last-child {
-  font-size: 22px;
+  font-size: 21px;
 }
-@media (max-width: 1100px) {
-  .benji-about .wrap {
-    width: 91%;
-  }
-  .benji-about .cards {
-    gap: 15px;
-  }
-  .benji-about .txt {
-    padding: 18px;
-  }
-  .benji-about .stack p {
-    font-size: 15px;
-    grid-template-columns: 115px 1fr;
-  }
-  .benji-about .badge b {
-    font-size: 14px;
-  }
-  .benji-about .social {
-    gap: 18px;
-  }
-  .benji-about .intro {
-    padding: 26px 0;
-  }
-  .benji-about .intro p {
-    width: 44vw;
-  }
-  .benji-about .intro h1 {
-    margin: 14px 0;
-  }
-  .benji-about .social {
-    margin-top: 19px;
-  }
-  .benji-about .art {
-    mask-image:
-      linear-gradient(90deg, transparent 0%, #0003 26%, black 47%),
-      linear-gradient(black 88%, transparent);
-  }
-}
-@media (max-width: 960px) {
-  .benji-about .intro p {
-    width: 45vw;
-    font-size: 16px;
-  }
-  .benji-about .intro h1 {
-    font-size: 5.8vw;
-  }
-  .benji-about .social {
-    font-size: 14px;
-    gap: 15px;
-  }
-  .benji-about .social a:first-child {
-    padding: 9px 13px;
-  }
-  .benji-about .intro small {
-    font-size: 12px;
-  }
 
-  /* Talks, certifications and community */
-  .benji-about .duo,
-  .benji-about .bottom {
-    grid-template-columns: 1fr;
-    padding: 0;
-  }
-  .benji-about .duo section,
-  .benji-about .bottom section {
-    border: 0;
-    padding: 31px 0;
-  }
-  .benji-about .duo .certs,
-  .benji-about .bottom .extra {
-    border-top: 1px solid var(--rule);
-  }
-  .benji-about .sleep {
-    width: 300px;
-    bottom: 25px;
-  }
-  .benji-about .txt p,
-  .benji-about .links {
-    font-size: 14px;
-  }
-  .benji-about .txt {
-    padding: 15px;
-  }
-  .benji-about .txt small {
-    font-size: 11px;
-  }
-  .benji-about .lab {
-    padding: 28px 0 34px;
-  }
-  .benji-about .badge img {
-    height: 92px;
-  }
-  .benji-about .grid {
-    gap: 12px;
-  }
-  .benji-about .stack p {
-    font-size: 16px;
-    grid-template-columns: 135px auto;
-  }
-}
-@media (max-width: 760px) {
-  .benji-about .wrap {
-    width: 89%;
-  }
-  .benji-about .hero {
-    background: var(--paper);
-  }
-  .benji-about .art {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1.75;
-    mask-image: linear-gradient(black 80%, transparent);
-    height: auto;
-    display: block;
-  }
+@media (max-width: 785px) {
   .benji-about .intro {
-    min-height: 0;
-    padding: 0 0 34px;
-    margin-top: -3px;
-  }
-  .benji-about .intro h1 {
-    font-size: clamp(43px, 11.8vw, 64px);
-    margin: 14px 0 16px;
-  }
-  .benji-about .intro p {
-    width: 100%;
-    font-size: 17px;
-  }
-  .benji-about .social {
-    gap: 19px;
-    font-size: 15px;
-    margin-top: 22px;
-  }
-  .benji-about .lab {
-    border-top: 1px solid var(--rule);
-  }
-  .benji-about .cards {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-  .benji-about .txt {
     padding: 20px;
   }
-  .benji-about .txt p {
-    font-size: 16px;
-    margin-bottom: 19px;
+  .benji-about .social {
+    gap: 13px;
   }
-  .benji-about .links {
+  .benji-about .social a {
+    font-size: 13px;
+  }
+  .benji-about .intro p {
     font-size: 15px;
   }
-  .benji-about h3 {
-    font-size: 25px;
+  .benji-about .card {
+    min-width: 0;
+    padding: 16px;
+    gap: 18px;
   }
-  .benji-about .head {
-    margin-bottom: 20px;
-  }
-  .benji-about .head a {
-    font-size: 14px;
-  }
-  .benji-about .event b {
-    font-size: 17px;
-  }
-  .benji-about .event small {
-    font-size: 11px;
-  }
-  .benji-about .event {
-    gap: 6px;
-  }
-  .benji-about .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 8px;
-  }
-  .benji-about .badge img {
-    height: 88px;
-  }
-  .benji-about .badge b {
-    font-size: 15px;
-  }
-  .benji-about .badge {
-    padding: 8px 0;
+  .benji-about .bottom {
+    grid-template-columns: 1fr 40%;
+    gap: 16px;
   }
   .benji-about .stack p {
     display: block;
-    padding: 7px 0;
   }
   .benji-about .stack strong {
     display: block;
   }
-  .benji-about .stack h2 {
-    margin-bottom: 13px;
+  .benji-about .sleep {
+    bottom: 65px;
+  }
+}
+
+@media (max-width: 690px) {
+  .benji-about .hero {
+    display: block;
+  }
+  .benji-about .art {
+    position: relative;
+    display: block;
+    height: auto;
+    aspect-ratio: 1.74;
+    object-position: right top;
+    mask-image: linear-gradient(black 80%, transparent);
+  }
+  .benji-about .intro {
+    padding: 8px 21px 21px;
+    width: 100%;
+  }
+  .benji-about .intro h1 {
+    font-size: clamp(29px, 9.5vw, 43px);
+  }
+  .benji-about .intro h2 {
+    font-size: clamp(17px, 5.1vw, 22px);
+  }
+  .benji-about .intro p {
+    font-size: 16px;
+  }
+  .benji-about .social {
+    gap: 18px;
+  }
+  .benji-about .card {
+    display: block;
+    padding: 0;
+  }
+  .benji-about .cover {
+    aspect-ratio: 2.08;
+    border-radius: 0;
+  }
+  .benji-about .txt {
+    padding: 18px;
+  }
+  .benji-about h3 {
+    font-size: 21px;
+  }
+  .benji-about .links {
+    margin-top: 14px;
+  }
+  .benji-about .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 8px;
+  }
+  .benji-about .badge b {
+    font-size: 14px;
+  }
+  .benji-about .badge img {
+    height: 78px;
+  }
+  .benji-about h2 {
+    font-size: 24px;
+  }
+  .benji-about .lab,
+  .benji-about .talks,
+  .benji-about .certs,
+  .benji-about .bottom,
+  .benji-about .contact {
+    margin-top: 30px;
+  }
+  .benji-about .event {
+    gap: 10px;
+  }
+  .benji-about .event b {
+    font-size: 16px;
+  }
+  .benji-about .event span,
+  .benji-about .event small {
+    font-size: 13px;
+  }
+  .benji-about .bottom {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .benji-about .stack p {
+    display: grid;
+    grid-template-columns: 107px auto;
   }
   .benji-about .sleep {
-    width: 45%;
-    bottom: 36px;
-  }
-  .benji-about .extra h2 {
-    font-size: 32px;
-  }
-  .benji-about .extra a,
-  .benji-about summary {
-    font-size: 15px;
-  }
-  .benji-about .extra span {
-    display: block;
-    margin-left: 0;
+    width: min(48%, 203px);
+    bottom: 4px;
   }
   .benji-about .contact {
     display: block;
-    padding: 28px 0;
   }
   .benji-about .contact div {
-    margin-top: 15px;
-    gap: 20px;
-  }
-  .benji-about .contact a {
-    font-size: 14px;
+    margin-top: 10px;
   }
   .benji-about .contact a:last-child {
     margin-left: auto;
   }
 }
-@media (max-width: 400px) {
-  .benji-about .social {
-    gap: 12px;
-    font-size: 14px;
+
+@media (max-width: 375px) {
+  .benji-about .intro {
+    padding-block: 7px 18px;
   }
-  .benji-about .social a:first-child {
-    padding: 10px;
-  }
-  .benji-about .intro small {
+  .benji-about .social .read-more {
     font-size: 11px;
   }
-  .benji-about .head h2 {
-    font-size: 30px;
-  }
-}
-@media (max-width: 355px) {
-  .benji-about .social {
-    font-size: 13px;
+  .benji-about .contact div {
     gap: 10px;
   }
-  .benji-about .intro h1 {
-    font-size: 40px;
+  .benji-about .contact a {
+    font-size: 13px;
   }
-  .benji-about .social a:first-child {
-    padding: 8px;
+}
+.benji-about .ext {
+  height: 0.82em;
+  width: 0.82em;
+  vertical-align: baseline;
+  stroke-width: 1.9;
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 691px) and (max-width: 820px) {
+  .benji-about .social {
+    gap: 12px;
   }
-  .benji-about .event span {
-    font-size: 12px;
+  .benji-about .social .read-more {
+    padding-inline: 7px;
   }
-  .benji-about .badge b {
-    font-size: 14px;
+  .benji-about .intro {
+    width: 51%;
+  }
+}
+
+@media (max-width: 390px) {
+  .benji-about .social {
+    gap: 12px;
+  }
+  .benji-about .social .read-more {
+    padding-inline: 6px;
+  }
+  .benji-about .intro {
+    padding-inline: 16px;
   }
 }

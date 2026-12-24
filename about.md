@@ -87,16 +87,18 @@ certifications:
 
 <div class="benji-about" lang="en">
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/about/about.css">
+  {% capture external_icon %}<svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg>{% endcapture %}
   <div class="hero">
     <img class="art" src="{{ site.baseurl }}/assets/about/valley.webp" width="1536" height="707" fetchpriority="high" alt="A raccoon overlooking a moonlit mountain valley">
-    <div class="wrap intro">
-      <small>Benji Trapp &nbsp; / &nbsp; Cyber Defense</small>
-      <h1>From red team<br><em>to blue team.</em></h1>
-      <p>Hi, I’m Benji. I used to run red team exercises. Now I investigate incidents and build tools to find out what our defenses actually catch.</p>
+    <div class="intro post">
+      <small>$ whoami</small>
+      <h1>Hi, I'm Benji <span>👋</span></h1>
+      <h2>From red team to blue team.</h2>
+      <p>I used to run red team exercises. Now I investigate incidents and build tools to find out what our defenses actually catch.</p>
       <div class="social">
-        <a href="{{ site.baseurl }}/">Read the blog &nbsp;→</a>
-        <a href="https://github.com/BenjiTrapp">GitHub ↗</a>
-        <a href="{{ page.linkedin }}">LinkedIn ↗</a>
+        <a class="read-more" href="{{ site.baseurl }}/">Read the blog</a>
+        <a href="https://github.com/BenjiTrapp">GitHub {{ external_icon }}</a>
+        <a href="{{ page.linkedin }}">LinkedIn {{ external_icon }}</a>
       </div>
     </div>
   </div>
@@ -108,15 +110,17 @@ certifications:
       </div>
       <div class="cards">
         {% for project in page.projects %}
-        <article class="card {{ project.image }}">
-          <img class="cover" src="{{ site.baseurl }}/assets/about/{{ project.image }}.webp" width="506" height="278" alt="">
+        <article class="post card {{ project.image }}">
+          <a class="thumbnail" href="{{ project.post | relative_url }}" tabindex="-1" aria-hidden="true">
+            <img class="cover" src="{{ site.baseurl }}/assets/about/{{ project.image }}.webp" width="506" height="309" alt="">
+          </a>
           <div class="txt">
             <small>{{ project.topic | escape }}</small>
             <h3>{{ project.title | escape }}</h3>
             <p>{{ project.description | escape }}</p>
             <div class="links">
-              <a class="read" href="{{ project.post | relative_url }}" aria-label="Read {{ project.title | escape }}">Read article →</a>
-              <a href="https://github.com/BenjiTrapp/{{ project.repo }}" aria-label="{{ project.title | escape }} on GitHub">GitHub ↗</a>
+              <a class="read read-more" href="{{ project.post | relative_url }}" aria-label="Read {{ project.title | escape }}">Read article →</a>
+              <a href="https://github.com/BenjiTrapp/{{ project.repo }}" aria-label="{{ project.title | escape }} on GitHub">GitHub {{ external_icon }}</a>
             </div>
           </div>
         </article>
@@ -138,7 +142,7 @@ certifications:
             </small>
             <b>{{ talk.title | escape }}</b>
           </div>
-          <span>{{ talk.link }} ↗</span>
+          <span>{{ talk.link }} {{ external_icon }}</span>
         </a>
         {% endfor %}
       </section>
@@ -149,7 +153,7 @@ certifications:
           <a class="badge" href="{{ cert.url | escape }}">
             <img src="{{ site.baseurl }}/images/{{ cert.image }}" alt="" loading="lazy" decoding="async">
             <b>{{ cert.name | escape }}</b>
-            <span>{{ cert.issuer | escape }} ↗</span>
+            <span>{{ cert.issuer | escape }} {{ external_icon }}</span>
           </a>
           {% endfor %}
         </div>
@@ -166,8 +170,8 @@ certifications:
       <section class="extra">
         <div>
           <h2>Off the clock</h2>
-          <a href="https://tryhackme.com/api/v2/badges/public-profile?userPublicId=6338558">TryHackMe ↗</a>
-          <a href="https://www.hackthebox.com/profile/226686">Hack The Box ↗ <span>Retired</span></a>
+          <a href="https://tryhackme.com/api/v2/badges/public-profile?userPublicId=6338558">TryHackMe {{ external_icon }}</a>
+          <a href="https://www.hackthebox.com/profile/226686">Hack The Box {{ external_icon }} <span>Retired</span></a>
           <details>
             <summary>Random joke</summary>
             <p>Why did the raccoon check the logs? Someone had emptied the bin.</p>
@@ -179,8 +183,8 @@ certifications:
     <section class="contact">
       <h2>Let’s talk.</h2>
       <div>
-        <a href="{{ page.linkedin }}">Find me on LinkedIn ↗</a>
-        <a href="https://github.com/BenjiTrapp">GitHub ↗</a>
+        <a href="{{ page.linkedin }}">Find me on LinkedIn {{ external_icon }}</a>
+        <a href="https://github.com/BenjiTrapp">GitHub {{ external_icon }}</a>
         <a href="#top" aria-label="Back to top">↑</a>
       </div>
     </section>
