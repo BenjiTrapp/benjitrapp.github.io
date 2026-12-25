@@ -323,8 +323,6 @@
   right: 0;
   width: 51%;
   height: auto;
-  mix-blend-mode: lighten;
-  filter: grayscale(1);
   pointer-events: none;
 }
 .benji-about .contact {
