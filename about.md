@@ -192,7 +192,7 @@ certifications:
             <p>Why did the raccoon check the logs? Someone had emptied the bin.</p>
           </details>
         </div>
-        <img class="sleep" src="{{ site.baseurl }}/assets/about/books.webp" alt="" width="410" height="253" loading="lazy">
+        <img class="sleep" src="{{ site.baseurl }}/assets/about/sleeping-raccoon.webp" alt="" width="768" height="512" loading="lazy">
       </section>
     </div>
     <section class="contact">
