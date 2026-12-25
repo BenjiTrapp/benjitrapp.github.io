@@ -555,7 +555,14 @@
 .benji-about .lab {margin-top:29px}
 .benji-about .signature {display:flex; align-items:center; gap:11px}
 .benji-about .signature button {
-  position:relative;display:block;padding:0;border:0;background:transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: 0;
   width:50px;aspect-ratio:310/320;cursor:pointer;flex:none;border-radius:50%
 }
 .benji-about .signature button::after {
