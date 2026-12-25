@@ -1,6 +1,6 @@
 ---
 layout: default
-# cspell:words GIAC ISTQB Trapp endcapture
+# cspell:words GIAC ISTQB Trapp endcapture overengineered
 title: /whoami
 permalink: /about/
 excerpt: "I’m Benji. I investigate incidents, build security tools and write about what defenders can see."
@@ -88,24 +88,39 @@ certifications:
 <div class="benji-about" lang="en">
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/about/about.css">
   {% capture external_icon %}<svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg>{% endcapture %}
-  <div class="hero">
-    <img class="art" src="{{ site.baseurl }}/assets/about/valley.webp" width="1536" height="707" fetchpriority="high" alt="A raccoon overlooking a moonlit mountain valley">
-    <div class="intro post">
-      <small>$ whoami</small>
-      <h1>Hi, I'm Benji <span>👋</span></h1>
-      <h2>From red team to blue team.</h2>
-      <p>I used to run red team exercises. Now I investigate incidents and build tools to find out what our defenses actually catch.</p>
-      <div class="social">
-        <a class="read-more" href="{{ site.baseurl }}/">Read the blog</a>
-        <a href="https://github.com/BenjiTrapp">GitHub {{ external_icon }}</a>
-        <a href="{{ page.linkedin }}">LinkedIn {{ external_icon }}</a>
+  <div class="profile">
+    <div class="hero">
+      <img class="art" src="{{ site.baseurl }}/assets/about/valley.webp" width="1536" height="707" fetchpriority="high" alt="A raccoon overlooking a moonlit mountain valley">
+      <div class="intro post">
+        <small>$ whoami</small>
+        <h1>Hi, I'm Benji <span>👋</span></h1>
+        <h2>From red team to blue team.</h2>
+        <p>I'm a father, security researcher and former Red Team Operator. My journey through IT security has taken me from software engineering and DevSecOps through offensive security to my current role as a Senior Cyber Defense Expert.</p>
+        <p>I have a habit of turning curiosity into GitHub repositories and simple ideas into ridiculously overengineered side projects.</p>
+      </div>
+    </div>
+    <div class="story">
+      <p>My playground includes Windows internals, malware research, reverse engineering, cloud security and detection engineering.</p>
+      <p>Welcome to my digital Pensieve. A collection of experiments, research, lessons learned and occasionally questionable engineering decisions.</p>
+      <div class="closing post">
+        <strong>Stay curious. Automate everything.</strong>
+        <div class="social">
+          <a class="read-more" href="{{ site.baseurl }}/">Read the blog</a>
+          <a href="https://github.com/BenjiTrapp">GitHub {{ external_icon }}</a>
+          <a href="{{ page.linkedin }}">LinkedIn {{ external_icon }}</a>
+        </div>
       </div>
     </div>
   </div>
   <div class="wrap">
     <section class="lab">
       <div class="head">
-        <h2>From the lab</h2>
+        <div class="signature">
+          <button type="button" aria-label="Pause animation">
+            <img src="{{ site.baseurl }}/assets/about/benji.gif" alt="" width="310" height="320">
+          </button>
+          <h2>From the lab</h2>
+        </div>
         <a href="{{ site.baseurl }}/">All posts →</a>
       </div>
       <div class="cards">
@@ -189,5 +204,6 @@ certifications:
       </div>
     </section>
   </div>
+  <script src="{{ site.baseurl }}/assets/about/signature.js" defer></script>
   <script src="{{ site.baseurl }}/assets/about/jokes.js" defer></script>
 </div>

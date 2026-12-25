@@ -514,3 +514,87 @@
     padding-inline: 16px;
   }
 }
+
+/* Intro, biography and links share one frame and one text alignment. */
+.benji-about .profile {
+  --inset: 28px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #0b141e;
+}
+.benji-about .profile .hero {
+  border: 0;
+  border-radius: 0;
+  min-height: 335px;
+}
+.benji-about .profile .intro {
+  padding: var(--inset) 0 0 var(--inset);
+  width: 48%;
+  align-self: flex-start;
+}
+.benji-about .profile p {line-height: 1.53; text-wrap: pretty}
+.benji-about .profile p + p {margin-top: 15px}
+.benji-about .story {padding: 15px var(--inset) 24px}
+.benji-about .closing {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin-top:21px;
+  border-top:1px solid #273543;
+  padding-top:18px;
+}
+.benji-about .closing strong {
+  color:var(--mint);
+  font-size:16px;
+  line-height:1.35;
+  letter-spacing:-.02em;
+}
+.benji-about .closing .social {margin-top:0}
+.benji-about .lab {margin-top:29px}
+.benji-about .signature {display:flex; align-items:center; gap:11px}
+.benji-about .signature button {
+  position:relative;display:block;padding:0;border:0;background:transparent;
+  width:50px;aspect-ratio:310/320;cursor:pointer;flex:none;border-radius:50%
+}
+.benji-about .signature button::after {
+  content:"Ⅱ";position:absolute;bottom:0;right:-2px;border-radius:50%;background:#151f29;
+  color:#e6edf3;font-size:10px;width:16px;height:16px;line-height:16px;
+  opacity:0;border:1px solid var(--line)
+}
+.benji-about .signature button:is(:hover,:focus-visible)::after {opacity:1}
+.benji-about .signature button.paused::after{content:"";opacity:1;background:#151f29 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 5L15 10L7 15Z' fill='%23e6edf3'/%3E%3C/svg%3E") center/16px no-repeat}
+.benji-about .signature img,.benji-about .signature canvas {width:100%;height:auto;vertical-align:middle}
+@media(min-width:691px){
+  .benji-about .profile .art {
+    left:auto; width:95%;object-position:49% top;
+    mask-image:linear-gradient(90deg,transparent 4%,#0001 34%,#0002 45%,#000 56%),linear-gradient(black 80%,transparent);
+    mask-composite:intersect;
+  }
+}
+@media(max-width:820px) {
+  .benji-about .profile {--inset:21px}
+  .benji-about .profile p {font-size:15px}
+}
+@media(max-width:690px) {
+  .benji-about .profile {--inset:clamp(16px,5.1vw,22px)}
+  .benji-about .profile .intro {width:100%;padding:7px var(--inset) 0}
+  .benji-about .profile p {font-size:16px}
+  .benji-about .closing {align-items:flex-start;flex-direction:column;gap:16px;margin-top:16px;border:0;padding-top:0}
+  .benji-about .closing .social {padding-top:17px;border-top:1px solid #273543;width:100%;gap:16px;justify-content:space-between}
+  .benji-about .closing .social a {font-size:14px}
+  .benji-about .closing .social a.read-more {font-size:12px;padding:6px 10px}
+  .benji-about .signature button {width:44px}
+  .benji-about .signature {gap:9px}
+  .benji-about .lab {margin-top:23px}
+  .benji-about .lab .head {gap:4px;margin-bottom:12px}
+}
+@media(max-width:380px){
+  .benji-about .closing .social {gap:7px}
+  .benji-about .closing .social a {font-size:13px}
+  .benji-about .closing .social a.read-more {font-size:11px;padding:6px}
+  .benji-about .closing strong {font-size:clamp(14px,4.2vw,16px)}
+  .benji-about .lab .head>a {font-size:13px}
+  .benji-about .lab h2 {font-size:21px}
+}
