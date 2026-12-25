@@ -86,7 +86,7 @@ certifications:
 ---
 
 <div class="benji-about" lang="en">
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/about/about.css">
+  <style>{% include_relative assets/about/about.css %}</style>
   {% capture external_icon %}<svg class="ext" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg>{% endcapture %}
   <div class="profile">
     <div class="hero">
@@ -117,7 +117,7 @@ certifications:
       <div class="head">
         <div class="signature">
           <button type="button" aria-label="Pause animation">
-            <img src="{{ site.baseurl }}/assets/about/benji.gif" alt="" width="310" height="320">
+            <img src="{{ site.baseurl }}/assets/about/benji.gif" alt="" width="44" height="45">
           </button>
           <h2>From the lab</h2>
         </div>
