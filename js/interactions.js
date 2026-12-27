@@ -139,16 +139,31 @@
   }
 
   function activate() {
-    dismiss();
     if (session) return;
     session = new AbortController();
     const { signal } = session;
-    if (nav) nav.append(exit);
-    import('./laser-raccoon.js' + version).then(module => module.start(signal)).catch(error => {
-      if (signal.aborted) return;
-      stop();
-      console.warn('Could not load the laser raccoon', error);
-    });
+
+    // Unlock sound during the last key or tap, before the controller delay.
+    let audio;
+    try {
+      audio = new AudioContext();
+      audio.resume().catch(() => {});
+      signal.addEventListener('abort', () => audio.close().catch(() => {}), { once: true });
+    } catch {
+      // The canvas also works when the browser has disabled Web Audio.
+    }
+
+    function launch() {
+      dismiss();
+      if (nav) nav.append(exit);
+      import('./laser-raccoon.js' + version).then(module => module.start(signal, audio)).catch(error => {
+        if (signal.aborted) return;
+        stop();
+        console.warn('Could not load the laser raccoon', error);
+      });
+    }
+    if (sheet?.open) finishTimer = setTimeout(launch, 200);
+    else launch();
   }
 
   const symbols = { ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', a: 'A', b: 'B' };
@@ -171,9 +186,7 @@
     if (!miss) position++;
     else position = key === 'ArrowUp' ? (position === 2 ? 2 : 1) : 0;
     if (sheet?.open) render(miss);
-    if (position !== code.length) return;
-    if (sheet?.open) finishTimer = setTimeout(activate, 200);
-    else activate();
+    if (position === code.length) activate();
   }
 
   function openPad() {
@@ -214,10 +227,10 @@
         const key = event.target.closest('[data-key]')?.dataset.key;
         if (key) press(key);
       });
-      sheet.querySelector('.close').addEventListener('click', dismiss);
-      sheet.addEventListener('cancel', dismiss);
+      sheet.querySelector('.close').addEventListener('click', stop);
+      sheet.addEventListener('cancel', stop);
       sheet.addEventListener('pointerdown', event => {
-        if (event.target === sheet && event.clientY < sheet.getBoundingClientRect().top) dismiss();
+        if (event.target === sheet && event.clientY < sheet.getBoundingClientRect().top) stop();
       });
       document.body.append(sheet);
     }

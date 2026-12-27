@@ -4,7 +4,9 @@ const modes = [
   { name: 'Arcade', sound: 'Arcade.mp3', volume: 0.68, colors: ['#ff2138', '#ff5028', '#ffbc39'] }
 ];
 
-export async function start(signal) {
+const repeatDelay = 340;
+
+export async function start(signal, audio) {
   if (signal.aborted) return;
   const portrait = new Image();
   portrait.src = new URL('../assets/laser-raccoon.webp', import.meta.url);
@@ -33,23 +35,46 @@ export async function start(signal) {
   const startTime = performance.now();
   let tick = startTime;
 
-  // The clips are small and only requested after the code is accepted.
-  const clips = modes.map(({ sound, volume }) => {
-    const clip = new Audio();
-    clip.preload = 'auto';
-    clip.volume = volume;
-    clip.src = new URL('../assets/laser/' + sound, import.meta.url);
-    return clip;
-  });
+  // Decode each clip once. A blocked or missing sound never prevents a shot.
+  const clips = [];
+  if (audio) {
+    modes.forEach(({ sound }, index) => {
+      const url = new URL('../assets/laser/' + sound, import.meta.url);
+      fetch(url, { signal })
+        .then(response => response.arrayBuffer())
+        .then(bytes => audio.decodeAudioData(bytes))
+        .then(buffer => { clips[index] = buffer; })
+        .catch(() => {});
+    });
+  }
   let muted = false;
   let playing;
+  let nextPulse = 0;
+  let repeating = false;
+
+  function stopSound() {
+    if (!playing) return;
+    const { source, gain } = playing;
+    const now = audio.currentTime;
+    gain.gain.setTargetAtTime(0, now, 0.004);
+    source.stop(now + 0.02);
+    playing = null;
+  }
+
   function playSound() {
-    if (muted || signal.aborted) return;
-    playing?.pause();
-    playing = clips[mode];
-    playing.currentTime = 0;
-    // A browser blocking playback must not interrupt the animation.
-    playing.play().catch(() => {});
+    if (muted || signal.aborted || !clips[mode]) return;
+    stopSound();
+    if (audio.state !== 'running') audio.resume().catch(() => {});
+    const source = audio.createBufferSource();
+    const gain = audio.createGain();
+    source.buffer = clips[mode];
+    gain.gain.value = modes[mode].volume;
+    source.connect(gain).connect(audio.destination);
+    playing = { source, gain };
+    source.onended = () => {
+      if (playing?.source === source) playing = null;
+    };
+    source.start();
   }
 
   const switches = [];
@@ -58,11 +83,6 @@ export async function start(signal) {
     () => {
       cancelAnimationFrame(frame);
       canvas.remove();
-      for (const clip of clips) {
-        clip.pause();
-        clip.removeAttribute('src');
-        clip.load();
-      }
       for (const { group } of switches) group.remove();
     },
     { once: true }
@@ -82,6 +102,7 @@ export async function start(signal) {
       mode = (mode + 1) % modes.length;
       clouds = [];
       shot = held = null;
+      repeating = false;
       updateSwitches();
       playSound();
       request();
@@ -98,7 +119,7 @@ export async function start(signal) {
     </svg>`;
     mute.addEventListener('click', () => {
       muted = !muted;
-      if (muted) playing?.pause();
+      if (muted) stopSound();
       updateSwitches();
     });
     group.append(button, mute);
@@ -151,11 +172,12 @@ export async function start(signal) {
   window.addEventListener(
     'pointermove',
     (event) => {
+      if (held === event.pointerId && !(event.buttons & 1)) cancelFire();
       if (!event.isPrimary || event.target.closest?.('.laser-controls')) return;
       point(event);
       if (held === event.pointerId) {
         const now = performance.now();
-        if (now - lastBurst > 145 && Math.hypot(aim.x - shot.x, aim.y - shot.y) > 7)
+        if (nextPulse - now > 100 && now - lastBurst > 145 && Math.hypot(aim.x - shot.x, aim.y - shot.y) > 7)
           burst(aim, now, 0.55);
         shot = { ...aim, time: now };
       }
@@ -166,6 +188,7 @@ export async function start(signal) {
     'pointerdown',
     (event) => {
       if (
+        held !== null ||
         event.button !== 0 ||
         !event.isPrimary ||
         event.target.isContentEditable ||
@@ -176,21 +199,40 @@ export async function start(signal) {
       held = event.pointerId;
       const now = performance.now();
       shot = { ...aim, time: now };
+      nextPulse = now + repeatDelay;
+      repeating = false;
       burst(aim, now, 1);
-      // A touch becomes a tap on release. Scrolling cancels it.
+      // Wait for a tap or the first repeat on touch so scrolling stays quiet.
       if (event.pointerType === 'mouse') playSound();
     },
     options
   );
-  function release(event) {
-    if (held === null || (event.pointerId !== undefined && event.pointerId !== held)) return;
-    if (event.type === 'pointerup' && event.pointerType !== 'mouse') playSound();
-    held = null;
-    if (shot) shot.time = performance.now();
+  function cancelFire() {
+    stopSound();
+    held = shot = null;
+    repeating = false;
     request();
   }
-  for (const type of ['pointerup', 'pointercancel', 'dragstart', 'blur'])
+  function release(event) {
+    if (held !== event.pointerId) return;
+    if (event.type !== 'pointerup') return cancelFire();
+    if (repeating) stopSound();
+    else if (event.pointerType !== 'mouse') playSound();
+    held = null;
+    repeating = false;
+    shot.time = performance.now();
+    request();
+  }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
     window.addEventListener(type, release, options);
+  for (const type of ['blur', 'dragstart', 'scroll'])
+    window.addEventListener(type, cancelFire, options);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelFire();
+  }, options);
+  document.documentElement.addEventListener('pointerleave', event => {
+    if (held === event.pointerId) cancelFire();
+  }, options);
   function dot(x, y, r, c, a = 1) {
     ctx.globalAlpha = clamp(a, 0, 1);
     ctx.fillStyle = c;
@@ -329,6 +371,14 @@ export async function start(signal) {
       ctx.shadowBlur = 0;
     }
     const power = shot ? (held !== null ? 1 : clamp(1 - (now - shot.time - 100) / 245, 0, 1)) : 0;
+    // One clock for both effects, including a stationary finger or mouse.
+    // Skip missed frames rather than queuing a backlog of shots.
+    if (held !== null && now >= nextPulse) {
+      repeating = true;
+      nextPulse = now + repeatDelay;
+      burst(shot, now, 1);
+      playSound();
+    }
     paint(now);
     ctx.globalCompositeOperation = 'lighter';
     const palette = modes[mode].colors;
@@ -381,6 +431,6 @@ export async function start(signal) {
     }
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
-    if (entry < 1 || x !== dest || clouds.length || (power && held === null)) request();
+    if (entry < 1 || x !== dest || clouds.length || power) request();
   }
 }
