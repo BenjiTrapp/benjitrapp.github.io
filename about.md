@@ -121,7 +121,7 @@ certifications:
           </button>
           <h2>From the lab</h2>
         </div>
-        <a href="{{ site.baseurl }}/search/">All posts →</a>
+        <a href="{{ site.baseurl }}/">All posts →</a>
       </div>
       <div class="cards">
         {% for project in page.projects %}

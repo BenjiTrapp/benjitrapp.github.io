@@ -6,7 +6,6 @@
   const status = box.querySelector('.search-status');
   const results = box.querySelector('ul');
   const more = box.querySelector('.more-results');
-  const expanded = box.hasAttribute('data-expanded');
   const pageSize = 8;
   let section = 'All';
   let posts;
@@ -49,7 +48,8 @@
 
   function render() {
     const query = input.value.trim().toLowerCase();
-    panel.hidden = !expanded && !query && section === 'All' && !box.contains(document.activeElement);
+    panel.hidden = !query;
+    if (!query) section = 'All';
     if (panel.hidden) return;
     if (!posts) {
       loadIndex();
@@ -103,20 +103,13 @@
     appendPage();
     results.children[next].firstChild.focus({preventScroll:true});
   };
-  input.addEventListener('focus', render);
   input.addEventListener('input', render);
   box.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     event.preventDefault();
-    section = 'All';
     input.value = '';
     input.focus();
     render();
-    panel.hidden = !expanded;
-    if (!expanded) input.blur();
   });
-  document.addEventListener('click', event => {
-    if (!expanded && !box.contains(event.target) && !input.value && section === 'All') panel.hidden = true;
-  });
-  if (expanded || input.value) render();
+  if (input.value) render();
 })();

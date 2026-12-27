@@ -1,6 +1,6 @@
 (() => {
   const tiles = '.posts > article, .attacks > article, .defenses > article, ' +
-    '.cultures > article, .memories > article, .benji-about .card';
+    '.cultures > article, .benji-about .card';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   // A click is delivered after a tap, but not after a touch scroll. Keep native
