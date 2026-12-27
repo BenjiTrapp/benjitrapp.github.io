@@ -303,3 +303,67 @@ body .reading-progress > span, body .compact-masthead .reading-progress > span {
   #main :not(.memory) > .read-more:hover::after { transform: none; }
   .tile-pulse { display: none; }
 }
+
+/* Only mounted while the Konami code is active. */
+.laser-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 999;
+  pointer-events: none;
+}
+.laser-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 10px;
+  margin-left: 12px;
+  color: #eef6ff;
+  background: linear-gradient(#101720,#101720) padding-box,
+    linear-gradient(110deg,var(--left-eye),var(--right-eye)) border-box;
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+  font: 600 13px/1.1 Arial,sans-serif;
+  letter-spacing: normal;
+  cursor: pointer;
+  touch-action: manipulation;
+  white-space: nowrap;
+  flex: none;
+}
+.laser-switch::before {
+  content: "";
+  width: 6px;
+  height: 14px;
+  transform: skew(-18deg);
+  border-left: 3px solid var(--left-eye);
+  border-right: 3px solid var(--right-eye);
+}
+.laser-switch::after {
+  content: "↻";
+  font-size: 17px;
+  color: #c9d1d9;
+}
+.laser-switch:hover, .laser-switch:focus-visible {
+  box-shadow: -2px 0 10px -4px var(--left-eye), 2px 0 10px -4px var(--right-eye);
+}
+.laser-switch:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media screen and (max-width: 960px) {
+  .compact-masthead .laser-switch span { display: none; }
+  .compact-masthead .laser-switch { margin-left: 6px; }
+}
+@media screen and (max-width: 760px) {
+  .compact-masthead:has(.laser-switch) .compact-nav a { margin-left: 6px; }
+}
+@media screen and (max-width: 640px) {
+  .masthead .laser-switch { position: absolute; right: 56px; top: 50%; transform: translateY(-50%); }
+}
+@media screen and (max-width: 390px) {
+  .masthead .laser-switch span { display: none; }
+}
+@media print {
+  .laser-overlay, .laser-switch { display: none; }
+}
