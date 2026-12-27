@@ -1,7 +1,7 @@
 const modes = [
-  { name: 'Red/Blue', colors: ['#ff153e', '#1590ff', '#ee28c9'] },
-  { name: 'Mint/Cyan', colors: ['#68ff93', '#00ecff', '#00b9ff'] },
-  { name: 'Arcade', colors: ['#ff2138', '#ff5028', '#ffbc39'] }
+  { name: 'Red/Blue', sound: 'Plasma.mp3', volume: 0.42, colors: ['#ff153e', '#1590ff', '#ee28c9'] },
+  { name: 'Mint/Cyan', sound: 'Prism.mp3', volume: 0.66, colors: ['#68ff93', '#00ecff', '#00b9ff'] },
+  { name: 'Arcade', sound: 'Arcade.mp3', volume: 0.68, colors: ['#ff2138', '#ff5028', '#ffbc39'] }
 ];
 
 export async function start(signal) {
@@ -33,13 +33,37 @@ export async function start(signal) {
   const startTime = performance.now();
   let tick = startTime;
 
+  // The clips are small and only requested after the code is accepted.
+  const clips = modes.map(({ sound, volume }) => {
+    const clip = new Audio();
+    clip.preload = 'auto';
+    clip.volume = volume;
+    clip.src = new URL('../assets/laser/' + sound, import.meta.url);
+    return clip;
+  });
+  let muted = false;
+  let playing;
+  function playSound() {
+    if (muted || signal.aborted) return;
+    playing?.pause();
+    playing = clips[mode];
+    playing.currentTime = 0;
+    // A browser blocking playback must not interrupt the animation.
+    playing.play().catch(() => {});
+  }
+
   const switches = [];
   signal.addEventListener(
     'abort',
     () => {
       cancelAnimationFrame(frame);
       canvas.remove();
-      for (const button of switches) button.remove();
+      for (const clip of clips) {
+        clip.pause();
+        clip.removeAttribute('src');
+        clip.load();
+      }
+      for (const { group } of switches) group.remove();
     },
     { once: true }
   );
@@ -48,6 +72,8 @@ export async function start(signal) {
   for (const header of document.querySelectorAll(
     '.masthead .site-name, .compact-masthead > .container'
   )) {
+    const group = document.createElement('span');
+    group.className = 'laser-controls';
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'laser-switch';
@@ -57,15 +83,34 @@ export async function start(signal) {
       clouds = [];
       shot = held = null;
       updateSwitches();
+      playSound();
       request();
     });
-    header.append(button);
-    switches.push(button);
+    const mute = document.createElement('button');
+    mute.type = 'button';
+    mute.className = 'laser-mute';
+    mute.setAttribute('aria-label', 'Mute laser sounds');
+    mute.innerHTML = `<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 4 5 9H2v6h3l6 5z"/>
+      <path class="waves" d="M15 9q3 3 0 6M18 5q7 7 0 14"/>
+      <path class="silent" d="m16 9 6 6m0-6-6 6"/>
+    </svg>`;
+    mute.addEventListener('click', () => {
+      muted = !muted;
+      if (muted) playing?.pause();
+      updateSwitches();
+    });
+    group.append(button, mute);
+    header.append(group);
+    switches.push({ group, button, mute });
   }
 
   function updateSwitches() {
     const { name, colors } = modes[mode];
-    for (const button of switches) {
+    for (const { button, mute } of switches) {
+      mute.setAttribute('aria-pressed', String(muted));
+      mute.title = muted ? 'Enable laser sounds' : 'Mute laser sounds';
       button.firstElementChild.textContent = name;
       button.title =
         'Laser: ' +
@@ -106,7 +151,7 @@ export async function start(signal) {
   window.addEventListener(
     'pointermove',
     (event) => {
-      if (!event.isPrimary || event.target.closest?.('.laser-switch')) return;
+      if (!event.isPrimary || event.target.closest?.('.laser-controls')) return;
       point(event);
       if (held === event.pointerId) {
         const now = performance.now();
@@ -132,11 +177,14 @@ export async function start(signal) {
       const now = performance.now();
       shot = { ...aim, time: now };
       burst(aim, now, 1);
+      // A touch becomes a tap on release. Scrolling cancels it.
+      if (event.pointerType === 'mouse') playSound();
     },
     options
   );
   function release(event) {
     if (held === null || (event.pointerId !== undefined && event.pointerId !== held)) return;
+    if (event.type === 'pointerup' && event.pointerType !== 'mouse') playSound();
     held = null;
     if (shot) shot.time = performance.now();
     request();

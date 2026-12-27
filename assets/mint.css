@@ -313,6 +313,31 @@ body .reading-progress > span, body .compact-masthead .reading-progress > span {
   z-index: 999;
   pointer-events: none;
 }
+.laser-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+  vertical-align: middle;
+  flex: none;
+}
+.laser-mute {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #415364;
+  border-radius: 9px;
+  background: #101720;
+  color: #b6f9dc;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.laser-mute:hover { border-color: #83f39f; }
+.laser-mute[aria-pressed="true"] { color: #b3becb; }
+.laser-mute[aria-pressed="true"] .waves,
+.laser-mute[aria-pressed="false"] .silent { display: none; }
 .laser-switch {
   display: inline-flex;
   align-items: center;
@@ -321,7 +346,6 @@ body .reading-progress > span, body .compact-masthead .reading-progress > span {
   gap: 7px;
   min-height: 34px;
   padding: 0 10px;
-  margin-left: 12px;
   color: #eef6ff;
   background: linear-gradient(#101720,#101720) padding-box,
     linear-gradient(110deg,var(--left-eye),var(--right-eye)) border-box;
@@ -350,22 +374,24 @@ body .reading-progress > span, body .compact-masthead .reading-progress > span {
 .laser-switch:hover, .laser-switch:focus-visible {
   box-shadow: -2px 0 10px -4px var(--left-eye), 2px 0 10px -4px var(--right-eye);
 }
-.laser-switch:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.laser-mute:focus-visible, .laser-switch:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media screen and (max-width: 960px) {
   .compact-masthead .laser-switch span { display: none; }
-  .compact-masthead .laser-switch { margin-left: 6px; }
+  .compact-masthead .laser-controls { margin-left: 6px; }
 }
+.compact-masthead:has(.laser-controls) .compact-nav a { margin-left: 8px; }
 @media screen and (max-width: 760px) {
-  .compact-masthead:has(.laser-switch) .compact-nav a { margin-left: 6px; }
+  .compact-masthead:has(.laser-controls) .compact-nav a { margin-left: 4px; }
 }
 @media screen and (max-width: 640px) {
-  .masthead .laser-switch { position: absolute; right: 56px; top: 50%; transform: translateY(-50%); }
+  .masthead .laser-controls { position: absolute; right: 62px; top: 50%; transform: translateY(-50%); }
 }
-@media screen and (max-width: 390px) {
+@media screen and (max-width: 410px) {
+  .masthead .laser-switch { padding-inline: 6px; min-height: 36px; }
   .masthead .laser-switch span { display: none; }
 }
 @media print {
-  .laser-overlay, .laser-switch { display: none; }
+  .laser-overlay, .laser-controls { display: none; }
 }
 
 /* A normal tap still opens the navigation. */

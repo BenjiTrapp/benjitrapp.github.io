@@ -92,6 +92,7 @@
 // Load the Easter egg only after the Konami code. Keep the two headers and
 // the article navigation independent of the animation.
 (() => {
+  const version = new URL(document.currentScript.src).search;
   const code = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft',
     'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
   let position = 0;
@@ -143,7 +144,7 @@
     session = new AbortController();
     const { signal } = session;
     if (nav) nav.append(exit);
-    import('./laser-raccoon.js').then(module => module.start(signal)).catch(error => {
+    import('./laser-raccoon.js' + version).then(module => module.start(signal)).catch(error => {
       if (signal.aborted) return;
       stop();
       console.warn('Could not load the laser raccoon', error);
