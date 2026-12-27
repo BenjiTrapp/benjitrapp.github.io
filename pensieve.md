@@ -7,28 +7,7 @@ Benjis [Pensieve](https://harrypotter.fandom.com/wiki/Pensieve) helps to persist
 <img width="600" src="/images/pensieve-cite.png">
 </p>
   
----
-<p align="center">
-<!-- TODO: Styling https://www.mikedane.com/web-development/css/styling-search-bar/ -->
-<!-- Html Elements for Search -->
-<div id="search-container">
-<input type="text" id="search-input" placeholder="🧙 Search memories ...">
-<ul id="results-container"></ul>
-</div>
-
-<!-- Script pointing to search-script.js -->
-<script src="/js/search-script.js" type="text/javascript"></script>
-
-<!-- Configuration -->
-<script>
-SimpleJekyllSearch({
-  searchInput: document.getElementById('search-input'),
-  resultsContainer: document.getElementById('results-container'),
-  json: '/search.json'
-})
-</script>
-</p>
----
+{% include blog-search.html %}
 
 <p align="center">
 <img src="/images/pensieve.png">
