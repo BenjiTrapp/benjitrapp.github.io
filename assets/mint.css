@@ -367,3 +367,279 @@ body .reading-progress > span, body .compact-masthead .reading-progress > span {
 @media print {
   .laser-overlay, .laser-switch { display: none; }
 }
+
+/* A normal tap still opens the navigation. */
+.menu-toggle {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+}
+@media screen and (max-width: 960px) {
+  .masthead .menu-toggle {
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 11px 12px;
+    border-radius: 50%;
+  }
+  .masthead .menu-toggle.konami-hold {
+    background: #12333c;
+    box-shadow: 0 0 23px #00e3ff52;
+  }
+}
+.hold-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: rotate(-90deg);
+}
+.hold-ring circle {
+  fill: none;
+  stroke: #64ffd0;
+  stroke-width: 2.5;
+  stroke-dasharray: 125.7;
+  stroke-dashoffset: 125.7;
+}
+.konami-hold circle {
+  transition: stroke-dashoffset 0.8s linear;
+  stroke-dashoffset: 0;
+}
+.laser-exit {
+  display: none;
+}
+.masthead .nav-open .laser-exit {
+  display: block;
+  background: transparent;
+  cursor: pointer;
+  color: #ff8793;
+  font:
+    600 15px Arial,
+    sans-serif;
+  padding: 12px;
+  border: 0;
+}
+.konami-pad,
+.konami-pad * {
+  box-sizing: border-box;
+}
+.konami-pad {
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+}
+.konami-pad button {
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.konami-pad button:focus-visible {
+  outline: 2px solid #6befff;
+  outline-offset: 3px;
+}
+.konami-pad .center {
+  grid-area: 2 / 2;
+}
+.konami-pad .cross svg {
+  width: 25px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .konami-hold circle {
+    transition: none;
+  }
+}
+.konami-pad {
+  position: fixed;
+  inset: auto 0 0;
+  width: min(100%, 480px);
+  max-width: 100%;
+  max-height: 100dvh;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #17232f, #0e151f);
+  border: 1px solid #354657;
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+  color: #f2f7ff;
+  padding: 0 5% max(14px, env(safe-area-inset-bottom));
+  box-shadow: 0 -16px 70px #0007;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (min-width: 480px) {
+  .konami-pad {
+    padding-inline: 24px;
+  }
+}
+.konami-pad::backdrop {
+  background: #02060a99;
+  backdrop-filter: blur(2px);
+}
+.konami-pad:before {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 4px;
+  border-radius: 6px;
+  background: #627182;
+  margin: 10px auto 4px;
+}
+body:has(.konami-pad[open]) {
+  overflow: hidden;
+}
+.konami-pad .bar,
+.konami-pad .pad,
+.konami-pad .ab,
+.konami-pad .slots,
+.konami-pad .status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.konami-pad .bar {
+  height: 48px;
+}
+.konami-pad .bar strong {
+  font: 700 19px monospace;
+  letter-spacing: -0.9px;
+}
+.konami-pad .bar strong b {
+  color: #7df3a3;
+}
+.konami-pad .close {
+  width: 44px;
+  height: 44px;
+  font: 26px Arial;
+  color: #c1cedb;
+  margin-right: -10px;
+}
+.konami-pad .slots {
+  gap: 4px;
+}
+.konami-pad .slots i {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  color: #556878;
+  font: 700 17px monospace;
+  background: #0a1119;
+  border: 1px solid #324354;
+  border-radius: 6px;
+  height: 36px;
+}
+.konami-pad .slots .ok {
+  color: #77f5b0;
+  border-color: #33715f;
+  background: #0e2729;
+}
+.konami-pad .slots .next {
+  border-color: #47e4eb;
+  color: #47e4eb;
+  box-shadow: 0 0 9px #35ecf330;
+}
+.konami-pad .pad {
+  padding: 24px 0 21px;
+  gap: 10px;
+}
+.konami-pad .cross {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  width: min(43vw, 166px);
+  aspect-ratio: 1;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.konami-pad .cross button,
+.konami-pad .center {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: linear-gradient(#293844, #1c2834);
+  border: 1px solid #415364;
+  box-shadow:
+    inset 0 1px #60708066,
+    0 3px #05090e,
+    0 6px 12px #0003;
+  border-radius: 10px;
+}
+.konami-pad .cross svg {
+  height: 25px;
+  width: 25px;
+}
+.konami-pad .center {
+  background: #0b141e;
+  border-color: #273947;
+  box-shadow: inset 0 2px 6px #0009;
+}
+.konami-pad .center:after {
+  content: "";
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  background: #293a46;
+}
+.konami-pad .ab {
+  gap: clamp(8px, 2.4vw, 16px);
+  transform: rotate(-20deg);
+  margin-right: 1%;
+}
+.konami-pad .ab button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: min(16.7vw, 68px);
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #193c63, #102740);
+  box-shadow:
+    0 0 20px #1692ff33,
+    inset 0 0 12px #229dff38,
+    0 5px #07111a;
+  color: #89cdff;
+  border: 2px solid #369eff;
+  font: 700 25px Arial;
+}
+.konami-pad .ab button:last-child {
+  background: linear-gradient(145deg, #582130, #321722);
+  color: #ffacbc;
+  border-color: #ff4567;
+  box-shadow:
+    0 0 20px #ff27523b,
+    inset 0 0 12px #ff124a38,
+    0 5px #0e080b;
+}
+.konami-pad .ab span {
+  transform: rotate(20deg);
+}
+.konami-pad .pad button:active {
+  translate: 0 3px;
+  filter: brightness(1.7);
+}
+.konami-pad .status {
+  border-top: 1px solid #293844;
+  padding-top: 12px;
+  font: 13px monospace;
+  color: #acbdcf;
+}
+.konami-pad .count {
+  color: #70edb0;
+}
+.konami-pad .status .wrong {
+  color: #ff9daf;
+}
+@media (max-height: 430px) {
+  .konami-pad .pad {
+    padding: 12px 0;
+  }
+  .konami-pad .cross {
+    width: 134px;
+  }
+  .konami-pad .status,
+  .konami-pad:before {
+    display: none;
+  }
+}
