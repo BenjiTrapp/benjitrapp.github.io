@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html id="top">
   <head>
     <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
     {% include meta.html %}
@@ -11,6 +11,8 @@
     <![endif]-->
 
     <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
+    {% assign asset_version = site.time | date: '%s' %}
+    <link rel="stylesheet" href="{{ site.baseurl }}/assets/mint.css?v={{ asset_version }}" />
     <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
 
     <!-- Created with Jekyll Now - http://github.com/barryclark/jekyll-now -->
@@ -72,6 +74,7 @@
     <script src="{{ site.baseurl }}/js/mobile-nav.js"></script>
     <script src="{{ site.baseurl }}/js/reading-progress.js"></script>
     <script src="{{ site.baseurl }}/js/image-loading.js"></script>
+    <script src="{{ site.baseurl }}/js/interactions.js?v={{ asset_version }}"></script>
     <script src="{{ site.baseurl }}/js/page-transitions.js"></script>
 
     <!-- Mermaid: only pulled in when a diagram is present on the page -->

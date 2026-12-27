@@ -67,7 +67,9 @@ for src in $sources; do
     continue
   fi
 
-  dest="$OUT/$(basename "$src").webp"
+  # Keep the relative path used by _includes/excerpt.html, including subfolders.
+  dest="$OUT/${src#images/}.webp"
+  mkdir -p "$(dirname "$dest")"
 
   # Only redo a thumbnail when the original is newer than it.
   if [ -f "$dest" ] && [ "$dest" -nt "$src" ]; then

@@ -121,7 +121,7 @@ certifications:
           </button>
           <h2>From the lab</h2>
         </div>
-        <a href="{{ site.baseurl }}/">All posts →</a>
+        <a href="{{ site.baseurl }}/search/">All posts →</a>
       </div>
       <div class="cards">
         {% for project in page.projects %}
@@ -134,7 +134,7 @@ certifications:
             <h3>{{ project.title | escape }}</h3>
             <p>{{ project.description | escape }}</p>
             <div class="links">
-              <a class="read read-more" href="{{ project.post | relative_url }}" aria-label="Read {{ project.title | escape }}">Read article →</a>
+              <a class="read read-more" href="{{ project.post | relative_url }}" aria-label="Read {{ project.title | escape }}">Read article</a>
               <a href="https://github.com/BenjiTrapp/{{ project.repo }}" aria-label="{{ project.title | escape }} on GitHub">GitHub {{ external_icon }}</a>
             </div>
           </div>

@@ -1,0 +1,14 @@
+<div class="blog-search" role="search" aria-label="Blog posts" data-index="{{ site.baseurl }}/search.json?v={{ site.time | date: '%s' }}"{% if include.expanded %} data-expanded{% endif %}>
+  <div class="query-box">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input type="search" id="search-input" aria-label="Search all post titles" placeholder="Search posts, notes and cheat sheets" autocomplete="off" aria-controls="results-container">
+  </div>
+  <div class="search-panel"{% unless include.expanded %} hidden{% endunless %}>
+    <div class="filters" role="group" aria-label="Filter by section"></div>
+    <p class="search-status" role="status"></p>
+    <ul id="results-container"></ul>
+    <button class="more-results" type="button" hidden>Show more ↓</button>
+  </div>
+  <noscript>Search requires JavaScript. You can also <a href="{{ site.baseurl }}/">browse the blog</a>.</noscript>
+</div>
+<script defer src="{{ site.baseurl }}/js/blog-search.js?v={{ site.time | date: '%s' }}"></script>
