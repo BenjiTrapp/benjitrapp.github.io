@@ -88,3 +88,47 @@
     heading.append(link);
   }
 })();
+
+// Load the Easter egg only after the Konami code. Keep the two headers and
+// the article navigation independent of the animation.
+(() => {
+  const code = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft',
+    'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  let position = 0;
+  let session;
+
+  function stop() {
+    position = 0;
+    session?.abort();
+    session = null;
+  }
+
+  window.addEventListener('pagehide', stop);
+  window.addEventListener('keydown', event => {
+    if (event.key === 'Escape') return stop();
+    if (session || event.repeat) return;
+    if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey ||
+        event.metaKey || event.target.isContentEditable ||
+        event.target.closest?.('input, textarea, select, [role="textbox"]')) {
+      position = 0;
+      return;
+    }
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    if (key === code[position]) {
+      position++;
+    } else {
+      position = key === 'ArrowUp' ? (position === 2 ? 2 : 1) : 0;
+    }
+    // Leave normal arrow-key scrolling alone until the distinctive sequence.
+    if (position >= 3) event.preventDefault();
+    if (position !== code.length) return;
+    position = 0;
+    session = new AbortController();
+    const { signal } = session;
+    import('./laser-raccoon.js').then(module => module.start(signal)).catch(error => {
+      if (signal.aborted) return;
+      stop();
+      console.warn('Could not load the laser raccoon', error);
+    });
+  });
+})();
