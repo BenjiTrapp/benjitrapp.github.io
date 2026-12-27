@@ -97,10 +97,166 @@
   let position = 0;
   let session;
 
-  function stop() {
+  const menu = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('main-nav');
+  let sheet;
+  let holdTimer;
+  let finishTimer;
+  let origin;
+  let suppressClick = false;
+  const exit = document.createElement('button');
+  exit.type = 'button';
+  exit.className = 'laser-exit';
+  exit.textContent = 'Turn off lasers';
+  exit.addEventListener('click', stop);
+
+  function closeMenu() {
+    nav?.classList.remove('nav-open');
+    menu?.classList.remove('active');
+    menu?.setAttribute('aria-expanded', 'false');
+  }
+
+  function cancelHold() {
+    clearTimeout(holdTimer);
+    origin = null;
+    menu?.classList.remove('konami-hold');
+  }
+
+  function dismiss() {
+    clearTimeout(finishTimer);
+    if (sheet?.open) sheet.close();
     position = 0;
+  }
+
+  function stop() {
+    cancelHold();
+    dismiss();
+    if (session) closeMenu();
     session?.abort();
     session = null;
+    exit.remove();
+  }
+
+  function activate() {
+    dismiss();
+    if (session) return;
+    session = new AbortController();
+    const { signal } = session;
+    if (nav) nav.append(exit);
+    import('./laser-raccoon.js').then(module => module.start(signal)).catch(error => {
+      if (signal.aborted) return;
+      stop();
+      console.warn('Could not load the laser raccoon', error);
+    });
+  }
+
+  const symbols = { ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', a: 'A', b: 'B' };
+
+  function render(miss = false) {
+    sheet.querySelectorAll('.slots i').forEach((lamp, i) => {
+      lamp.textContent = i < position ? symbols[code[i]] : i === position ? '_' : '·';
+      lamp.className = i < position ? 'ok' : i === position ? 'next' : '';
+    });
+    const status = sheet.querySelector('.feedback');
+    status.classList.toggle('wrong', miss);
+    status.textContent = miss ? 'Try again' : position === code.length ? 'Unlocked!' : 'Enter code';
+    sheet.querySelector('.count').textContent = String(position).padStart(2, '0') + ' / ' + code.length;
+  }
+
+  // Touch and keyboard share the same sequence, including overlapping starts.
+  function press(key) {
+    if (position === code.length || session) return;
+    const miss = key !== code[position];
+    if (!miss) position++;
+    else position = key === 'ArrowUp' ? (position === 2 ? 2 : 1) : 0;
+    if (sheet?.open) render(miss);
+    if (position !== code.length) return;
+    if (sheet?.open) finishTimer = setTimeout(activate, 200);
+    else activate();
+  }
+
+  function openPad() {
+    closeMenu();
+    if (session) return stop();
+    position = 0;
+    if (!sheet) {
+      sheet = document.createElement('dialog');
+      sheet.className = 'konami-pad';
+      sheet.setAttribute('aria-label', 'Konami controller');
+      sheet.innerHTML = `
+        <div class="bar"><strong><b>$</b> konami</strong><button type="button" class="close" aria-label="Close">×</button></div>
+        <div class="slots" aria-hidden="true"></div>
+        <div class="pad">
+          <div class="cross"><div class="center"></div></div>
+          <div class="ab">
+            <button type="button" data-key="b"><span>B</span></button>
+            <button type="button" data-key="a"><span>A</span></button>
+          </div>
+        </div>
+        <div class="status" role="status"><span class="feedback"></span><span class="count"></span></div>`;
+      const slots = sheet.querySelector('.slots');
+      code.forEach(() => slots.append(document.createElement('i')));
+      const cross = sheet.querySelector('.cross');
+      for (const [direction, row, column, angle] of [
+        ['Up', 1, 2, 0], ['Left', 2, 1, -90], ['Right', 2, 3, 90], ['Down', 3, 2, 180]
+      ]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.key = 'Arrow' + direction;
+        button.setAttribute('aria-label', direction);
+        button.style.gridArea = row + ' / ' + column;
+        button.innerHTML = `<svg style="transform:rotate(${angle}deg)" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 11 12 4 19 11M12 5V20" fill="none" stroke="#e4f2ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        cross.append(button);
+      }
+      sheet.querySelector('.pad').addEventListener('click', event => {
+        const key = event.target.closest('[data-key]')?.dataset.key;
+        if (key) press(key);
+      });
+      sheet.querySelector('.close').addEventListener('click', dismiss);
+      sheet.addEventListener('cancel', dismiss);
+      sheet.addEventListener('pointerdown', event => {
+        if (event.target === sheet && event.clientY < sheet.getBoundingClientRect().top) dismiss();
+      });
+      document.body.append(sheet);
+    }
+    render();
+    sheet.showModal();
+  }
+
+  if (menu && 'showModal' in document.createElement('dialog')) {
+    menu.insertAdjacentHTML('beforeend', '<svg class="hold-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" /></svg>');
+    menu.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      suppressClick = false;
+      origin = [event.clientX, event.clientY];
+      menu.setPointerCapture(event.pointerId);
+      menu.classList.add('konami-hold');
+      holdTimer = setTimeout(() => {
+        suppressClick = true;
+        cancelHold();
+        openPad();
+      }, 800);
+    });
+    menu.addEventListener('pointermove', event => {
+      if (origin && Math.hypot(event.clientX - origin[0], event.clientY - origin[1]) > 16) {
+        suppressClick = true;
+        cancelHold();
+      }
+    });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      menu.addEventListener(type, cancelHold);
+    }
+    menu.addEventListener('contextmenu', event => event.preventDefault());
+    // Consume only the synthetic click following a hold or cancelled gesture.
+    menu.addEventListener('click', event => {
+      if (suppressClick && event.detail) {
+        suppressClick = false;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
+    window.addEventListener('blur', cancelHold);
   }
 
   window.addEventListener('pagehide', stop);
@@ -114,21 +270,8 @@
       return;
     }
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-    if (key === code[position]) {
-      position++;
-    } else {
-      position = key === 'ArrowUp' ? (position === 2 ? 2 : 1) : 0;
-    }
-    // Leave normal arrow-key scrolling alone until the distinctive sequence.
-    if (position >= 3) event.preventDefault();
-    if (position !== code.length) return;
-    position = 0;
-    session = new AbortController();
-    const { signal } = session;
-    import('./laser-raccoon.js').then(module => module.start(signal)).catch(error => {
-      if (signal.aborted) return;
-      stop();
-      console.warn('Could not load the laser raccoon', error);
-    });
+    if (sheet?.open && !Object.hasOwn(symbols, key)) return;
+    press(key);
+    if (position >= 3 || sheet?.open) event.preventDefault();
   });
 })();
