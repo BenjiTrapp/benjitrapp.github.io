@@ -1,15 +1,33 @@
 (() => {
   const tiles = '.posts > article, .attacks > article, .defenses > article, ' +
-    '.cultures > article, .benji-about .card';
+    '.cultures > article, .memories > article, .benji-about .card';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // A click is delivered after a tap, but not after a touch scroll. Keep native
-  // link navigation, text selection and the existing page transition intact.
+  // Delegate real clicks so scrolling never opens a post. Leave controls,
+  // selected text and links inside the excerpt to the browser.
   document.addEventListener('click', event => {
-    if (reduced.matches || event.button !== 0 || event.metaKey || event.ctrlKey ||
-        event.altKey || event.shiftKey || !window.getSelection().isCollapsed) return;
-    const card = event.target.closest(tiles);
-    if (!card) return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.altKey || event.shiftKey) return;
+    const target = event.target;
+    const card = target.closest(tiles);
+    if (!card || target.isContentEditable ||
+        target.closest('button,input,textarea,select,label,summary,audio,video,[role="button"]')) return;
+
+    const link = target.closest('a');
+    const articleLink = card.querySelector('a.read-more[href]');
+    if (!articleLink || (link && link.href !== articleLink.href)) return;
+    const selection = window.getSelection();
+    if (selection && !selection.isCollapsed && selection.containsNode(card, true)) return;
+
+    // Forward only the empty areas. The real link uses the normal page fade,
+    // or immediate navigation with reduced motion. Do not pulse twice.
+    if (event.isTrusted && !reduced.matches && !card.matches('.memory')) {
+      pulse(card, event);
+    }
+    if (!link) articleLink.click();
+  });
+
+  function pulse(card, event) {
     const rect = card.getBoundingClientRect();
     const flash = document.createElement('span');
     flash.className = 'tile-pulse';
@@ -22,7 +40,7 @@
     card.append(flash);
     flash.addEventListener('animationend', () => flash.remove(), {once:true});
     flash.addEventListener('animationcancel', () => flash.remove(), {once:true});
-  });
+  }
 
   // Only article pages get heading links, never excerpts or the About card.
   const article = document.querySelector('#main > article:not(.page)');

@@ -6,6 +6,11 @@
   --action-glow: -3px 0 14px #60f9a52a, 3px 0 14px #15e7f337;
 }
 
+#main :is(.posts,.attacks,.defenses,.cultures,.memories) > article,
+#main .benji-about .card {
+  cursor: pointer;
+}
+
 #main :is(.posts,.attacks,.defenses,.cultures) > article,
 #main .benji-about .card {
   position: relative;
