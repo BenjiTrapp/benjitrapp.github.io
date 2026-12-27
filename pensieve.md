@@ -6,8 +6,12 @@ Benjis [Pensieve](https://harrypotter.fandom.com/wiki/Pensieve) helps to persist
 <p align="center">
 <img width="600" src="/images/pensieve-cite.png">
 </p>
-  
+
+---
+
 {% include blog-search.html %}
+
+---
 
 <p align="center">
 <img src="/images/pensieve.png">
