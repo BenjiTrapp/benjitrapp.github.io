@@ -669,3 +669,62 @@ body:has(.konami-pad[open]) {
     display: none;
   }
 }
+
+/* RaccoonWare in the main menu and the compact reading bar. */
+.rw-link svg, .rw-action svg { vertical-align: -.12em; }
+.masthead nav a.rw-link, .compact-masthead .compact-nav a.rw-link {
+  color: #51f8ee;
+  white-space: nowrap;
+}
+@media screen and (min-width: 961px) {
+  .masthead nav { display: flex; justify-content: space-between; clear: both; width: 100%; }
+  .masthead nav a { margin-left: 0; padding-inline: 8px; }
+}
+.compact-masthead .compact-nav a,
+.compact-masthead:has(.laser-controls) .compact-nav a {
+  margin-left: 3px;
+  padding-inline: 5px;
+}
+@media screen and (max-width: 960px) {
+  .compact-masthead:has(.laser-controls) .compact-name { display: none; }
+}
+
+/* The recommendation is a single link, separate from the clickable article. */
+#main .rw-reading {
+  display: grid;
+  clear: both;
+  grid-template-columns: 1fr clamp(130px, 22%, 180px);
+  align-items: center;
+  gap: 8px 18px;
+  border-radius: 12px;
+  border: 1px solid #24627b;
+  padding: 22px 26px;
+  margin: 24px 0 32px;
+  background: linear-gradient(90deg, #081426 0%, #071426ee 52%, #04182f40),
+              #081426 url(https://raccoonwa.re/assets/rw/skyline.webp) right center / cover;
+  color: #f5f8ff;
+  text-decoration: none;
+  line-height: 1.4;
+}
+#main .rw-reading:is(:hover, :focus-visible) { border-color: #51f8ee; }
+#main .rw-reading:focus-visible { outline: 2px solid #51f8ee; outline-offset: 3px; }
+.rw-reading .rw-label { color: #51f8ee; font: bold 13px/1.35 monospace; letter-spacing: 1px; text-transform: uppercase; }
+.rw-reading strong { font: bold 29px/1.15 Arial, sans-serif; letter-spacing: -.8px; }
+.rw-reading img { grid-column: 2; grid-row: 1 / 5; width: 100%; height: auto; margin: 0; }
+.rw-reading .rw-summary { font-size: 17px; color: #dae3ef; }
+.rw-reading .rw-action { font-size: 16px; font-weight: bold; color: #51f8ee; margin-top: 5px; }
+@media screen and (max-width: 640px) {
+  #main .rw-reading {
+    grid-template-columns: minmax(0, 1fr) clamp(50px, 18vw, 90px);
+    padding: 18px 16px;
+    gap: 12px 6px;
+    background-image: linear-gradient(0deg,#0a1626 48%,#07142688),
+                      url(https://raccoonwa.re/assets/rw/skyline.webp);
+    background-position: right top;
+  }
+  .rw-reading > span { grid-column: 1 / -1; }
+  .rw-reading img { grid-row: 2; }
+  .rw-reading strong { font-size: clamp(18px, 5.7vw, 26px); overflow-wrap: anywhere; }
+  .rw-reading .rw-label { font-size: 12px; }
+  .rw-reading .rw-summary { font-size: 16px; }
+}
