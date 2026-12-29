@@ -14,5 +14,12 @@ layout: default
 
       <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
     </article>
+    {% if forloop.first %}
+      {% include raccoonware.html
+         path="#cheatsheets"
+         title="RaccoonWare Cheat Sheets"
+         summary="Keep our PowerShell and Kubernetes references handy for your next lab."
+         action="Browse the cheat sheets" %}
+    {% endif %}
   {% endfor %}
 </div>

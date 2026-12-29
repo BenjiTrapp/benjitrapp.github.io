@@ -9,6 +9,14 @@ layout: default
     {{ content }}
   </div>
 
+  {% if page.path == "_defenses/2023-10-22-PowerShell-RTR-Scripts.md" %}
+    {% include raccoonware.html
+       path="cheatsheets/powershell-cheatsheet/"
+       title="PowerShell Cheat Sheet"
+       summary="Need a quick syntax check? Keep the PowerShell reference open alongside these snippets."
+       action="Open the cheat sheet" %}
+  {% endif %}
+
   <div class="date">
     Written on {{ page.date | date: "%B %e, %Y" }}
   </div>
