@@ -113,6 +113,11 @@ certifications:
     </div>
   </div>
   <div class="wrap">
+    {% include raccoonware.html
+       label="My other blog"
+       title="RaccoonWare"
+       summary="Here I share my lab notes and the PowerShell and Kubernetes cheat sheets I use most."
+       action="Browse the notes" %}
     <section class="lab">
       <div class="head">
         <div class="signature">
