@@ -1,5 +1,5 @@
 <a class="rw-reading" href="https://raccoonwa.re/{{ include.path }}">
-  <span class="rw-label">On RaccoonWare &middot; Reference</span>
+  <span class="rw-label">{{ include.label | default: "On RaccoonWare · Reference" | escape }}</span>
   <strong>{{ include.title | escape }}</strong>
   <img src="https://raccoonwa.re/assets/rw/logo.webp" alt="" width="180" height="180"
        loading="lazy" decoding="async" referrerpolicy="no-referrer">
