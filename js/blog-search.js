@@ -6,6 +6,13 @@
   const status = box.querySelector('.search-status');
   const results = box.querySelector('ul');
   const more = box.querySelector('.more-results');
+  const reference = box.querySelector('.rw-reference');
+  const references = [
+    [/\b(?:powershell|power shell|pwsh)\b/, 'PowerShell cheat sheet', 'cheatsheets/powershell-cheatsheet/'],
+    [/\b(?:kubernetes|k8s|kubectl)\b/, 'Kubernetes cheat sheet', 'cheatsheets/k8s-cheatsheet/'],
+    [/\bcheat[ -]?sheets?\b/, 'Cheat sheets', '#cheatsheets'],
+    [/\braccoon(?:ware|wa\.re)\b/, 'Lab notes', '']
+  ];
   const pageSize = 8;
   let section = 'All';
   let posts;
@@ -55,6 +62,15 @@
       loadIndex();
       return;
     }
+    // Keep external references separate from the blog's result count and filters.
+    const match = section === 'All' && references.find(([pattern]) => pattern.test(query));
+    reference.hidden = !match;
+    if (match) {
+      const [, title, path] = match;
+      const link = reference.querySelector('a');
+      link.href = 'https://raccoonwa.re/' + path;
+      link.querySelector('span').textContent = title + ' on RaccoonWare';
+    }
     const terms = query.split(/\s+/);
     matches = posts.filter(post => (section === 'All' || section === post.section) &&
       terms.every(term => post.key.includes(term)));
@@ -65,7 +81,7 @@
       matches.sort((a, b) => rank(a) - rank(b));
     }
     status.textContent = matches.length ? matches.length + ' / ' + posts.length + ' posts' :
-      'No matches. Try another title or section.';
+      'No matching posts. Try another title or section.';
     for (const button of filters.children) {
       button.setAttribute('aria-pressed', String(button.textContent === section));
     }
