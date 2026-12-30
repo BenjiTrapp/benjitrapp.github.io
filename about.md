@@ -1,6 +1,6 @@
 ---
 layout: default
-# cspell:words GIAC ISTQB Trapp endcapture overengineered
+# cspell:words GIAC ISTQB Trapp raccoonware endcapture overengineered
 title: /whoami
 permalink: /about/
 excerpt: "I’m Benji. I investigate incidents, build security tools and write about what defenders can see."
@@ -113,6 +113,11 @@ certifications:
     </div>
   </div>
   <div class="wrap">
+    {% include raccoonware.html
+       label="My other blog"
+       title="RaccoonWare"
+       summary="Here I share my lab notes and the PowerShell and Kubernetes cheat sheets I use most."
+       action="Browse the notes" %}
     <section class="lab">
       <div class="head">
         <div class="signature">

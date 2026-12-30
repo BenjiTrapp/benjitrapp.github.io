@@ -670,12 +670,12 @@ body:has(.konami-pad[open]) {
   }
 }
 
-/* RaccoonWare in the main menu and the compact reading bar. */
-.rw-link svg, .rw-action svg { vertical-align: -.12em; }
-.masthead nav a.rw-link, .compact-masthead .compact-nav a.rw-link {
-  color: #51f8ee;
-  white-space: nowrap;
+.blog-search .rw-reference {
+  margin: 0 0 14px;
+  font-size: 15px;
 }
+.blog-search .rw-reference a { color: var(--mint-action); }
+.rw-reference svg, .rw-action svg { vertical-align: -.12em; }
 @media screen and (min-width: 961px) {
   .masthead nav { display: flex; justify-content: space-between; clear: both; width: 100%; }
   .masthead nav a { margin-left: 0; padding-inline: 8px; }
