@@ -1,0 +1,77 @@
+# Optional editorial overrides. New posts automatically use their own title and excerpt.
+"/":
+  title: Benjamin Trapp – Cyber Defense, Malware Analysis & Security Research
+  description: Benjamin Trapp writes about incident response, malware analysis and the evidence security teams can collect in Windows and cloud environments.
+"/about/":
+  title: About Benjamin Trapp – From Red Team to Blue Team
+"/pensieve/":
+  title: Pensieve – Security Notes and Cheat Sheets
+  description: Search the blog and browse my notes on cloud infrastructure, Linux, Windows, developer tools and security research.
+"/attack/":
+  title: Red Teaming and Security Research
+  description: Browse research on red teaming, security testing and the traces left by adversary techniques in controlled labs.
+"/defend/":
+  title: Cyber Defense, DFIR and Threat Hunting
+  description: Investigate incidents with practical guides to Windows telemetry, malware analysis, threat hunting and cloud forensics.
+"/devops/":
+  title: DevOps, Team Culture and Collaboration
+  description: Explore the habits behind DevOps, from feedback and continuous learning to collaboration between development and operations teams.
+"/defenses/2023-10-22-PowerShell-RTR-Scripts/":
+  title: PowerShell for Incident Response on Windows and Azure AD
+  description: A collection of PowerShell snippets for real-time response on Windows and Azure AD, with examples for investigating users and systems.
+"/defenses/2023-12-10-dfir/":
+  title: Digital Forensics and Incident Response (DFIR) Cheat Sheet
+  description: Look up forensic checks, file signatures and YARA examples while working through an incident or examining a suspicious file.
+"/defenses/2026-06-23-pe-elf-headers/":
+  title: PE and ELF Headers for Malware Analysis
+  description: Read PE and ELF headers field by field with annotated hex examples. Learn which anomalies to investigate in Windows and Linux binaries.
+"/aws-threat-hunting/":
+  title: AWS CloudTrail Threat Hunting Queries and Examples
+  description: Use AWS CloudTrail events to investigate unusual activity. Follow example queries and see which fields provide useful context.
+"/defenses/2024-02-11-etw/":
+  title: Event Tracing for Windows (ETW) for Defenders
+"/defenses/2022-08-25-Splunk-Cheatsheet/":
+  title: Splunk Search Cheat Sheet for Security Analysts
+"/hack-the-lambda/":
+  description: Explore the AWS Lambda execution environment and see what a function can observe about its runtime, filesystem and lifecycle.
+"/build-a-lambda/":
+  description: Follow an experiment in rebuilding an AWS Lambda base image with Amazon Linux, Docker and GitHub Actions.
+"/memories/2022-02-27-awoesome-list-of-awesome-lists/":
+  description: A curated directory of technical reading lists on cloud security, policy as code and application security.
+"/defenses/2022-10-04-csirt/":
+  title: Computer Security Incident Response Team (CSIRT) Mind Map
+  description: A visual overview of a computer security incident response team, with a downloadable PDF for closer reading.
+"/memories/2023-02-27-nmap-cheat-sheet/":
+  description: A quick reference to Nmap terminology, options and output formats for authorized network inventory work.
+"/memories/2022-07-19-tmux/":
+  description: Look up tmux shortcuts for moving between panes, organizing windows and returning to a terminal session.
+"/memories/2022-08-01-AWS-Sec-Services/":
+  description: Compare AWS security services and look up the role each one plays in monitoring and protecting a cloud account.
+"/memories/2022-01-12-CIDR-cheatsheet/":
+  description: Read a CIDR prefix, work out address ranges and check subnet sizes with this networking reference.
+"/memories/2022-03-27-security-maturity-models/":
+  description: Compare maturity models for assessing security practices across development, delivery and operations.
+"/memories/2022-09-15-azure-threat-hunting/":
+  description: A reference to built-in threat protection in Azure, with links to the underlying Microsoft documentation.
+"/memories/2023-02-06-aws-exposed-resources/":
+  description: Review the AWS resources that can become publicly accessible using the SummitRoute inventory and its exposure categories.
+"/memories/2023-07-03-gcp-cli-cheat-sheet/":
+  description: A Google Cloud CLI reference for looking up account, project and resource management commands.
+"/memories/2023-07-03-azure-cli-cheat-sheet/":
+  description: A quick reference to the command-line tools used to administer Microsoft Azure and Microsoft 365.
+"/memories/2023-01-31-aws-cli-cheatsheet/":
+  title: AWS CLI Setup and Configuration Notes
+  description: Set up a local environment for the AWS CLI and review the configuration needed to work with AWS services.
+"/memories/2023-07-03-aws-cli-cheat-sheet/":
+  title: AWS CLI Cheat Sheet by Service
+  description: Look up AWS CLI commands by service, starting with profile selection and account identity checks.
+"/memories/2022-07-31-cypher/":
+  description: A quick guide to reading and writing Neo4j Cypher queries with nodes, relationships and patterns.
+"/cultures/2022-06-10-ssdlc/":
+  title: Secure Software Development Lifecycle (SSDLC)
+"/vipertunnel-reverse-socks/":
+  title: ViperTunnel – Measuring Reverse SOCKS Tunnel Detections
+"/attacks/2026-06-23-assembly-for-malware-analysts/":
+  title: Assembly for Malware Analysts – x86, x64 and ARM
+"/cultures/2026-12-06-raa-score/":
+  title: Relative Attacker Attractiveness – A Risk Ranking Model

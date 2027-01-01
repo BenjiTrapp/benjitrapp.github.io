@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Build an
+title: Building an AWS Lambda Base Image with Docker
 
 ---
 
