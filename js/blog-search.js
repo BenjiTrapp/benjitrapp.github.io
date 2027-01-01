@@ -10,7 +10,7 @@
   const references = [
     [/\b(?:powershell|power shell|pwsh)\b/, 'PowerShell cheat sheet', 'cheatsheets/powershell-cheatsheet/'],
     [/\b(?:kubernetes|k8s|kubectl)\b/, 'Kubernetes cheat sheet', 'cheatsheets/k8s-cheatsheet/'],
-    [/\bcheat[ -]?sheets?\b/, 'Cheat sheets', '#cheatsheets'],
+    [/\bcheat[ -]?sheets?\b/, 'Cheat sheets', 'cheatsheets/'],
     [/\braccoon(?:ware|wa\.re)\b/, 'Lab notes', '']
   ];
   const pageSize = 8;

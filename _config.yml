@@ -44,7 +44,9 @@ goatcounter: derbenji
 
 # Your website URL (e.g. http://barryclark.github.io or http://www.barryclark.co)
 # Used for Sitemap.xml and your RSS feed
-url: https://benjitrapp.github
+url: https://benjitrapp.github.io
+author: Benjamin Trapp
+lang: en
 
 # If you're hosting your site at a Project repository on GitHub pages
 # (http://yourusername.github.io/repository-name)

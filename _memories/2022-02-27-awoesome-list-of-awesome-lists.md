@@ -1,6 +1,6 @@
 ---
 layout: memory
-title: The
+title: A Collection of Cloud and Application Security Lists
 ---
 
 <p align="center">

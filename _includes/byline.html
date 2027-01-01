@@ -1,0 +1,11 @@
+<aside aria-label="About the author" style="border-top:1px solid currentColor;padding-top:1rem;margin-top:1rem;clear:both">
+  <strong>By <a href="{{ '/about/' | relative_url }}">{{ site.author | escape }}</a></strong>
+  <p>I investigate incidents, build security tools and write about the evidence defenders can use.</p>
+  {% if page.url == '/defenses/2023-12-10-dfir/' or page.url == '/defenses/2023-05-01-windows-events/' %}
+    <a href="https://raccoonwa.re/field-notes/">Practice an investigation with RaccoonWare’s sample logs</a>
+  {% elsif page.url == '/defenses/2022-10-04-csirt/' %}
+    <a href="https://raccoonwa.re/black-teaming/joint-tabletop/">Run a tabletop exercise with facilities and the CSIRT</a>
+  {% else %}
+    <a href="https://github.com/BenjiTrapp">GitHub projects</a> · <a href="https://raccoonwa.re/">RaccoonWare security research</a>
+  {% endif %}
+</aside>

@@ -33,6 +33,11 @@ Parameters: html (the excerpt), index (1-based position in the listing).
 {%- endcomment -%}
 
 {%- assign out = include.html -%}
+{%- comment -%}An excerpt's fragment belongs to its article, not the listing page.{%- endcomment -%}
+{%- if include.url -%}
+  {%- assign target = include.url | relative_url | prepend: 'href="' | append: '#' -%}
+  {%- assign out = out | replace: 'href="#', target -%}
+{%- endif -%}
 
 {%- if out contains 'src="/images/' -%}
   {%- assign tail = out | split: 'src="/images/' -%}
@@ -44,6 +49,10 @@ Parameters: html (the excerpt), index (1-based position in the listing).
   {%- assign out = out | replace: from, to | replace: '<img ', marker -%}
 {%- endif -%}
 
+{%- comment -%}The listing title already names the adjacent thumbnail.{%- endcomment -%}
+{%- unless out contains 'alt=' -%}
+  {%- assign out = out | replace: '<img ', '<img alt="" ' -%}
+{%- endunless -%}
 {%- if include.index > 4 -%}
 {{ out | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
 {%- else -%}
