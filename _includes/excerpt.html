@@ -33,6 +33,11 @@ Parameters: html (the excerpt), index (1-based position in the listing).
 {%- endcomment -%}
 
 {%- assign out = include.html -%}
+{%- comment -%}An excerpt's fragment belongs to its article, not the listing page.{%- endcomment -%}
+{%- if include.url -%}
+  {%- assign target = include.url | relative_url | prepend: 'href="' | append: '#' -%}
+  {%- assign out = out | replace: 'href="#', target -%}
+{%- endif -%}
 
 {%- if out contains 'src="/images/' -%}
   {%- assign tail = out | split: 'src="/images/' -%}

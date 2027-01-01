@@ -27,7 +27,7 @@ Benjis [Pensieve](https://harrypotter.fandom.com/wiki/Pensieve) helps to persist
       <h1><a href="{{ site.baseurl }}{{ memory.url }}">{{ memory.title }}</a></h1>
 
       <div class="entry">
-        {% include excerpt.html html=memory.excerpt index=forloop.index %}
+        {% include excerpt.html html=memory.excerpt index=forloop.index url=memory.url %}
       </div>
 
       <a href="{{ site.baseurl }}{{ memory.url }}" class="read-more">Read More</a>
